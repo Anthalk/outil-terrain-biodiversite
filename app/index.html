@@ -166,6 +166,7 @@ section { display: flex; flex-direction: column; gap: 10px; }
 .fw { fill: var(--il-water); } .fb { fill: var(--il-bark); } .fb2 { fill: var(--il-bark2); } .fwall { fill: var(--il-wall); }
 .fr { fill: var(--il-roof); } .fd { fill: var(--il-dark); } .fs { fill: var(--il-stone); } .fm { fill: var(--il-mud); }
 .print-only { display: none; }
+.site::placeholder { color: var(--muted); opacity: 1; font-weight: 400; }
 .annexe h2 { font-size: 15px; margin: 0 0 6px; }
 .annexe table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .annexe td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
@@ -325,13 +326,14 @@ const RECO = ["Pas d'enjeu pressenti à ce stade.", "Avis d'un écologue conseil
 const today = new Date();
 const fresh = () => ({
   view: "releve",
-  site: "Exemple : domaine de Cicé-Blossac",
+  site: "",
   date: today.toISOString().slice(0, 10),
   proj: { P1: null, P2: null },
   el: {}, fol: {}, ani: {}, bonus: {}, bonusOpen: false, projOpen: false, tour: null, errs: {}
 });
 let S = fresh();
 try { const raw = localStorage.getItem("otb-proto-2"); if (raw) S = Object.assign(fresh(), JSON.parse(raw), { errs: {} }); } catch (e) {}
+if (/^Exemple\s*:/.test(S.site || "")) S.site = "";
 function save() { try { localStorage.setItem("otb-proto-2", JSON.stringify(S)); } catch (e) {} }
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -349,7 +351,7 @@ function renderReleve() {
   let h = `<header class="top">
     <div class="eyebrow"><span>Relevé biodiversité · ${esc(dateTxt)}</span>${coldSeason() ? '<span class="tag">Saison froide : peu d\'animaux visibles</span>' : ""}</div>
     <h1>Qu'avez-vous vu sur le site ?</h1>
-    <input class="site" id="site" value="${esc(S.site)}" aria-label="Nom du site">
+    <input class="site" id="site" value="${esc(S.site)}" placeholder="Nom du site (ex. : domaine de Cicé-Blossac)" aria-label="Nom du site" autocomplete="off">
   </header>
   <div class="hint"><span>Touchez ce que vous voyez. <b>Appui long</b> sur une tuile : voir un exemple. <b>?</b> si vous n'êtes pas sûr.</span></div>
 `;
@@ -584,7 +586,7 @@ function renderRes() {
   const why = order.filter(g => g.vig === R.global && R.global > 0).slice(0, 4).map(g => `<li><b>${g.n}</b> : ${g.reason.charAt(0).toLowerCase() + g.reason.slice(1)}</li>`);
   if (R.zh === R.global && R.zh > 0) why.unshift(`<li><b>Zones humides</b> : ${R.zhw.join(", ")}</li>`);
   const dateTxt = new Date(S.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-  let h = `<header class="top"><div class="eyebrow"><span>${esc(S.site)} · ${esc(dateTxt)}</span></div></header>
+  let h = `<header class="top"><div class="eyebrow"><span>${esc(S.site || "Site non renseigné")} · ${esc(dateTxt)}</span></div></header>
   <div class="verdict lv-${R.global}"><span class="k">Sensibilité biodiversité du site</span><h1>${G.t}</h1><p>${G.c}</p>${why.length ? `<ul class="why">${why.join("")}</ul>` : ""}</div>
   ${elemsHtml(R)}
   <section><div class="sec-head"><h2>Par groupe</h2><small>sensibilité</small></div><div class="rows">` +
@@ -606,7 +608,7 @@ function renderRes() {
   });
   $("#edit").addEventListener("click", () => { S.view = "releve"; save(); render(); window.scrollTo(0, 0); });
   $("#copy").addEventListener("click", async () => {
-    const txt = [`${G.t}`, `${S.site} (${dateTxt})`, G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
+    const txt = [`${G.t}`, `${S.site || "Site non renseigné"} (${dateTxt})`, G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
       ...order.map(g => `- ${g.n} : ${LV[g.vig]} (${g.reason})`), `- Zones humides : ${LV[R.zh]}${R.zhw.length ? " (" + R.zhw.join(", ") + ")" : ""}`,
       ...(R.alerts.length ? ["", "Points d'attention :", ...R.alerts.map(a => "- " + a)] : []), "", `Fiabilité : ${R.fiab}`].join("\n");
     try { await navigator.clipboard.writeText(txt); toast("Synthèse copiée"); } catch (e) { toast("Copie impossible depuis ce navigateur"); }
