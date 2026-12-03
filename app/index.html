@@ -396,11 +396,11 @@ const fresh = () => ({
   el: {}, fol: {}, ani: {}, bonus: {}, bonusOpen: false, projOpen: false, tour: null, errs: {}
 });
 let S = fresh();
-try { const raw = localStorage.getItem("otb-proto-2"); if (raw) S = Object.assign(fresh(), JSON.parse(raw), { errs: {} }); } catch (e) {}
+try { const raw = localStorage.getItem("otb-beta-1"); if (raw) S = Object.assign(fresh(), JSON.parse(raw), { errs: {} }); } catch (e) {}
 if (/^Exemple\s*:/.test(S.site || "")) S.site = "";
 if (S.mode === undefined || (S.mode === null && (Object.keys(S.el).length || S.tour))) S.mode = "simple";
 const appro = () => S.mode === "appro";
-function save() { try { localStorage.setItem("otb-proto-2", JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem("otb-beta-1", JSON.stringify(S)); } catch (e) {} }
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
