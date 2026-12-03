@@ -4,22 +4,21 @@ Version du 21 novembre 2026.
 
 ## Objet et principes
 
-La table fixe seule le niveau de sensibilité de chaque groupe ; le score pondéré ne sert plus qu'à signaler une fiche à relire. Le document est à valider règle par règle avant le passage en V3 de l'Excel et du prototype.
+Dans la V3, la table fixe seule le niveau de sensibilité de chaque groupe. Le score pondéré de la V2 ne sert plus qu'à signaler les fiches à relire. Chaque règle est à valider avant le passage en V3 de l'Excel et du prototype.
 
-1. **Une règle relie un élément relevé, ou une combinaison d'éléments, à un groupe, un niveau et un type de contrainte.** L'étendue intervient comme un élément à part entière (par exemple « bois ou nombreux grands arbres »).
-2. **Le niveau d'un groupe est le plus haut niveau parmi les règles déclenchées.** Aucune règle déclenchée donne « Faible », sous les conditions de la dernière partie.
-3. **Une observation ou un signalement d'occupant est une règle comme une autre**, de niveau généralement fort.
-4. **Le niveau intègre déjà le statut réglementaire du groupe.** La matrice de croisement avec la sensibilité réglementaire disparaît : chaque règle porte directement le niveau retenu.
-5. **Le niveau et la contrainte sont deux informations distinctes.** Le niveau exprime la probabilité que l'enjeu soit réel ; la contrainte décrit ce qu'il impliquerait s'il est confirmé. Une règle peut être de niveau modéré et de contrainte lourde (Petit Gravelot sur une grande friche minérale).
-6. **Le score pondéré de la V2 est conservé comme signal d'alerte** : un groupe classé « Faible » par la table mais avec un score élevé est signalé à l'écologue en relecture.
+Une règle relie un élément relevé, ou une combinaison d'éléments, à un groupe, à un niveau et à un type de contrainte. L'étendue compte comme un élément à part entière, par exemple « bois ou nombreux grands arbres ». Une observation ou un signalement d'occupant est une règle comme les autres, en général de niveau fort.
+
+Le niveau d'un groupe est le plus haut niveau parmi les règles déclenchées. Quand aucune règle ne se déclenche, le groupe est « Faible », sous les conditions décrites dans la dernière partie. Chaque règle intègre déjà le statut réglementaire du groupe, si bien que la matrice de croisement avec la sensibilité réglementaire disparaît.
+
+Le niveau et la contrainte sont deux informations distinctes. Le niveau exprime la probabilité que l'enjeu soit réel ; la contrainte décrit ce qu'il impliquerait s'il se confirme. Une règle peut ainsi avoir un niveau modéré et une contrainte lourde, comme le Petit Gravelot sur une grande friche minérale.
+
+Le score pondéré de la V2 reste calculé comme signal d'alerte : un groupe que la table classe « Faible » mais dont le score est élevé est signalé à l'écologue qui relit la fiche.
 
 La distinction des contraintes s'appuie sur l'avis du Conseil d'État du 9 décembre 2022 (n° 463563) : une dérogation n'est requise que si le risque pour les espèces protégées reste suffisamment caractérisé après mesures d'évitement et de réduction ([analyse sur le site du Conseil d'État](https://www.conseil-etat.fr/fr/arianeweb/CE/analyse/2022-12-09/463563)).
 
 ## Conventions
 
-Trois niveaux, quatre types de contrainte et une trentaine d'éléments codifiés, dont trois nouveaux, servent à écrire toutes les règles.
-
-**Niveaux**
+### Niveaux
 
 | Niveau | Signification |
 | --- | --- |
@@ -27,7 +26,7 @@ Trois niveaux, quatre types de contrainte et une trentaine d'éléments codifié
 | Modérée | Présence possible ; à confirmer par un écologue |
 | Faible | Aucun élément déterminant relevé |
 
-**Types de contrainte, si l'enjeu est confirmé**
+### Types de contrainte, si l'enjeu est confirmé
 
 | Code | Contrainte | Conséquence typique pour le projet |
 | --- | --- | --- |
@@ -36,7 +35,7 @@ Trois niveaux, quatre types de contrainte et une trentaine d'éléments codifié
 | C2 | Expertise avant travaux | Vérification ciblée (bâti, arbres, abris), mesures de réduction (exclusion, défavorabilisation, gîtes de substitution) |
 | C3 | Inventaires saisonniers, dérogation ou compensation possibles | Inventaires sur un cycle annuel ; dossier espèces protégées ou loi sur l'eau si l'évitement est impossible |
 
-**Éléments relevés**
+### Éléments relevés
 
 | Code | Élément | Statut |
 | --- | --- | --- |
@@ -146,7 +145,7 @@ B1b (plusieurs tas ou murets) ne change pas le niveau, déjà fixé par la prés
 
 ## Insectes
 
-Les trois groupes d'insectes restent distincts dans la restitution, leurs enjeux et leurs habitats différant ; ils sont plafonnés à « Modérée », peu d'espèces étant protégées, mais deux contextes peuvent en abriter de localisées.
+Les libellules, les criquets et les papillons restent distincts dans la restitution, car leurs enjeux et leurs habitats diffèrent. Peu d'espèces de ces groupes sont protégées, d'où un plafond à « Modérée », mais deux contextes peuvent abriter des espèces protégées localisées.
 
 | Règle | Déclencheur | Niveau | Contrainte | Justification |
 | --- | --- | --- | --- | --- |
@@ -170,41 +169,41 @@ Trois contraintes ne dépendent d'aucun groupe d'animaux : zone humide, cours d'
 | FH1 (provisoire) | H1 et (V5 ou S1) | Flore et habitats | Modérée | C3 | Milieux anciens non remaniés : flore protégée et habitats d'intérêt plausibles ; inventaire floristique printanier |
 | FH2 (provisoire) | H1 et V5b | Flore et habitats | Forte | C3 | Grande surface de végétation ancienne non entretenue |
 
-FH1 et FH2 restent provisoires : la traduction de l'ancienneté en niveau n'est pas tranchée. Alternative : H1 ne fixe aucun niveau et figure seulement dans la restitution destinée à l'écologue, comme incitation à vérifier la flore au printemps. La renouée asiatique est retirée de l'outil, un non-spécialiste l'identifiant mal.
+FH1 et FH2 restent provisoires, car la traduction de l'ancienneté en niveau n'est pas tranchée. L'autre option serait que H1 ne fixe aucun niveau et figure seulement dans la restitution destinée à l'écologue, pour l'inciter à vérifier la flore au printemps. La renouée asiatique est retirée de l'outil, un non-spécialiste l'identifiant mal.
 
 ## Signal d'alerte et conditions d'un « Faible »
 
-Un groupe classé « Faible » avec un score de 30 % ou plus est signalé à l'écologue, et la sensibilité globale ne peut être « Faible » que si quatre conditions sont réunies.
+### Signal d'alerte du score
 
-**Signal d'alerte du score**
+Le score pondéré de la V2 reste calculé pour chaque groupe, sans effet sur le niveau. Un groupe classé « Faible » dont le score atteint 30 % est signalé à l'écologue. Ce seuil a été retenu par sécurité et ne s'applique qu'aux vertébrés (oiseaux, mammifères, chauves-souris, amphibiens, reptiles), car chez les insectes le score produit surtout des signaux sans portée réglementaire. Sur les six sites fictifs, il signale quatre fiches : la zone d'activités (chauves-souris, amphibiens, reptiles), le pavillon (mammifères), le parc boisé (reptiles) et l'ancienne ferme (amphibiens).
 
-- Le score pondéré de la V2 reste calculé pour chaque groupe, sans effet sur le niveau.
-- Seuil retenu : 30 %, par sécurité, appliqué aux seuls vertébrés (oiseaux, mammifères, chauves-souris, amphibiens, reptiles), les insectes produisant surtout des signaux sans portée réglementaire. Sur les six sites fictifs, il signale quatre fiches : zone d'activités (chauves-souris, amphibiens, reptiles), pavillon (mammifères), parc boisé (reptiles), ancienne ferme (amphibiens).
-- Chaque fiche signalée puis jugée par l'écologue indique soit une règle manquante, soit un poids à corriger : c'est la source principale de calibrage.
+Une fiche signalée puis jugée par l'écologue révèle soit une règle manquante, soit un poids à corriger. Ces fiches sont la principale source de calibrage.
 
-**Conditions d'une sensibilité globale « Faible »**
+### Conditions d'une sensibilité globale « Faible »
+
+La sensibilité globale ne peut être « Faible » que si quatre conditions sont réunies.
 
 1. Le tour complet des espaces extérieurs a été fait.
 2. Les éléments déterminants (V3, B3, B4, E1, E3, E4, B1, K1) comptent au plus deux réponses « pas sûr ».
 3. S'il y a des bâtiments, la question sur les locaux vides a reçu une réponse ferme : ils ont été visités ou leur absence est certaine.
 4. Aucun groupe n'est signalé par le score.
 
-Si une condition manque, le résultat affiché est « Indéterminée, à confirmer par un écologue », avec la condition en cause. Les niveaux « Modérée » et « Forte » restent délivrés sans condition : un manque d'information ne peut pas faire baisser une sensibilité déjà établie.
+Si une condition manque, le résultat affiché est « Indéterminée, à confirmer par un écologue », avec la condition en cause. Les niveaux « Modérée » et « Forte » sont délivrés sans condition, puisqu'un manque d'information ne peut pas faire baisser une sensibilité déjà établie.
 
 ## Points à trancher
 
-Sept points sur huit sont tranchés et intégrés à la table ; seul l'usage de l'ancienneté (H1) reste ouvert. Les réponses apportées en relecture figurent après chaque question.
+Sept points sur huit sont tranchés et intégrés à la table ; seul l'usage de l'ancienneté (H1) reste ouvert. Chaque question est suivie de la réponse apportée en relecture.
 
-- **Nids (OI2, OI3)** : séparer F1 en « nids sur les bâtiments » et « nids dans la végétation » ? — Oui, mais pas sûr qu'un non-expert sache identifier un nid d'hirondelle, et un nid de martinet est rarement visible. Ajouter dans l'outil une image de nid d'hirondelle peut-être ?
-- **Hérisson ou écureuil observé (MA5)** : niveau modéré proposé, au lieu du niveau fort de la V2. — Oui, en les citant dans le compte rendu.
-- **Point d'eau aux berges défavorables (AM3)** : bassin bâché ou bétonné en « Modérée », ou « Faible » ? — Il faut effectivement déterminer les cas où les points d'eau sont défavorables, parce qu'un bassin abrupt, sans végétation et bétonné n'a que très peu d'intérêt écologique.
-- **Cours d'eau et amphibiens** : faut-il une règle K1 pour les annexes et bras morts, ou le signal d'alerte suffit-il ? — Pour les cours d'eau, il faut faire attention, car toutes les espèces ne sont pas rhéophiles.
-- **Ancienneté (H1)** : seuil de 20 ans, et source privilégiée (étude historique de la due diligence, photographies aériennes anciennes de l'IGN). — Difficile à traduire vraiment en alerte.
-- **Petit Gravelot sur petites surfaces de gravier** : ajouter une règle saisonnière (S1 seul, visite entre mars et juillet), ou accepter cet angle mort ? — Il faut peut-être regarder le contexte dans ce cas, par rapport à l'écologie de l'espèce.
-- **Seuil du signal d'alerte** : 40 %, à ajuster après le calage sur des dossiers archivés. — Prendre une sécurité d'ordre scientifique.
-- **Insectes côté client** : une seule ligne « Insectes », ou détail par groupe ? — Tous les groupes d'insectes ne portant pas les mêmes enjeux et les mêmes habitats, il faut différencier.
+- Nids (OI2, OI3). Faut-il séparer F1 en « nids sur les bâtiments » et « nids dans la végétation » ? Réponse : Oui, mais pas sûr qu'un non-expert sache identifier un nid d'hirondelle, et un nid de martinet est rarement visible. Ajouter dans l'outil une image de nid d'hirondelle peut-être ?
+- Hérisson ou écureuil observé (MA5). Le niveau modéré est proposé, au lieu du niveau fort de la V2. Réponse : Oui, en les citant dans le compte rendu.
+- Point d'eau aux berges défavorables (AM3). Un bassin bâché ou bétonné doit-il être « Modérée » ou « Faible » ? Réponse : Il faut effectivement déterminer les cas où les points d'eau sont défavorables, parce qu'un bassin abrupt, sans végétation et bétonné n'a que très peu d'intérêt écologique.
+- Cours d'eau et amphibiens. Faut-il une règle K1 pour les annexes et bras morts, ou le signal d'alerte suffit-il ? Réponse : Pour les cours d'eau, il faut faire attention, car toutes les espèces ne sont pas rhéophiles.
+- Ancienneté (H1). Le seuil proposé est de 20 ans, avec pour sources l'étude historique de la due diligence et les photographies aériennes anciennes de l'IGN. Réponse : Difficile à traduire vraiment en alerte.
+- Petit Gravelot sur de petites surfaces de gravier. Faut-il ajouter une règle saisonnière (S1 seul, visite entre mars et juillet) ou accepter cet angle mort ? Réponse : Il faut peut-être regarder le contexte dans ce cas, par rapport à l'écologie de l'espèce.
+- Seuil du signal d'alerte. Le seuil proposé est de 40 %, à ajuster après calage sur des dossiers archivés. Réponse : Prendre une sécurité d'ordre scientifique.
+- Insectes dans la restitution au client. Faut-il une seule ligne « Insectes » ou un détail par groupe ? Réponse : Tous les groupes d'insectes ne portant pas les mêmes enjeux et les mêmes habitats, il faut différencier.
 
-**Décisions intégrées**
+### Décisions intégrées
 
 | Point | Décision | Règles modifiées |
 | --- | --- | --- |
