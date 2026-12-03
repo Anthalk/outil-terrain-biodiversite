@@ -167,6 +167,41 @@ section { display: flex; flex-direction: column; gap: 10px; }
 .fw { fill: var(--il-water); } .fb { fill: var(--il-bark); } .fb2 { fill: var(--il-bark2); } .fwall { fill: var(--il-wall); }
 .fr { fill: var(--il-roof); } .fd { fill: var(--il-dark); } .fs { fill: var(--il-stone); } .fm { fill: var(--il-mud); }
 .print-only { display: none; }
+.modes { display: flex; flex-direction: column; gap: 12px; }
+.mode { text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.mode b { font-family: var(--display, inherit); font-size: 20px; }
+.mode span { font-size: 15px; color: var(--muted); }
+.mode ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.mode:active { border-color: var(--moss); }
+.idcard { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.idcard label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.inp { width: 100%; font: 400 16px/1.3 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 10px; }
+.inp::placeholder, .note::placeholder { color: var(--muted); opacity: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.geo { display: flex; flex-direction: column; gap: 6px; }
+.geo button { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--moss); background: var(--moss-bg); color: var(--moss); font-weight: 700; font-size: 15px; }
+.geo .gs { font-size: 13px; color: var(--muted); }
+.geo .gs b { color: var(--ink); }
+.geo .gerr { font-size: 13px; color: var(--high); }
+.modeline { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.modeline button { background: none; border: 0; padding: 0; color: var(--moss); text-decoration: underline; font-size: 14px; }
+.chips.sm .chip { min-height: 36px; padding: 6px 11px; font-size: 14px; }
+.locbox { grid-column: 1 / -1; background: var(--card); border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.locbox p { margin: 0; font-size: 14px; font-weight: 700; }
+.note { width: 100%; font: 400 15px/1.35 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 9px; padding: 8px 10px; resize: vertical; }
+.tile .ph { width: 100%; height: 62px; border-radius: 8px; background: #DDE3DA center / cover no-repeat; }
+.tile .sci { font-size: 12px; font-style: italic; color: var(--muted); padding-right: 30px; }
+.warnline { font-size: 13px; font-weight: 700; color: var(--high); }
+.notes { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.notes p { margin: 0; font-weight: 700; font-size: 15px; }
+.notes small { color: var(--muted); font-size: 13px; }
+.idres { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+.idres dt { color: var(--muted); }
+.idres dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.idres a { color: var(--moss); }
+.row .loc { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+.links a { color: var(--moss); }
+.bureau li { margin-bottom: 4px; }
 .site::placeholder { color: var(--muted); opacity: 1; font-weight: 400; }
 .annexe h2 { font-size: 15px; margin: 0 0 6px; }
 .annexe table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -177,11 +212,16 @@ section { display: flex; flex-direction: column; gap: 10px; }
   @page { size: A4; margin: 14mm 14mm 16mm; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .app { max-width: none; padding: 0; gap: 14px; min-height: 0; }
+  .app { max-width: none; padding: 0; min-height: 0; display: block; }
+  .app > * { margin-bottom: 14px; }
   #bar, #layer, .toast, .actions { display: none !important; }
   .print-only { display: block !important; }
   .verdict, .row, .alerts li, .annexe tr { break-inside: avoid; }
   .annexe { break-before: page; }
+  h1.print-only { font-size: 20px; margin: 4px 0 0; }
+  .idres { border: 1px solid #999; }
+  section { break-inside: auto; }
+  .sec-head { break-after: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -209,7 +249,7 @@ const SVG = {
   S1: '<rect class="fs" x="0" y="34" width="120" height="46"/><path class="s n" d="M0 34 H120"/><circle class="fd" cx="20" cy="50" r="2"/><circle class="fd" cx="34" cy="62" r="1.6"/><circle class="fd" cx="52" cy="48" r="1.8"/><circle class="fd" cx="70" cy="66" r="2"/><circle class="fd" cx="88" cy="52" r="1.6"/><circle class="fd" cx="104" cy="64" r="2"/><circle class="fd" cx="12" cy="70" r="1.5"/><path class="fwall s" d="M74 44 q6 -8 14 -3 q4 4 -2 6 l-8 2z"/><path class="s n" d="M86 41 l5 -3"/><path class="s n" d="M78 46 l-1 5 M83 46 l1 5"/><path class="s n" d="M16 30 l3 -8 M100 30 l2 -7"/>',
   B4: '<rect class="fwall s" x="10" y="26" width="100" height="50"/><path class="fr s" d="M4 28 L60 4 L116 28Z"/><path class="fd" d="M70 14 l8 -3 l3 5 l-8 3z"/><path class="s n" d="M40 34 l4 8 l-3 7 l5 9 l-2 8"/><rect class="fd" x="84" y="30" width="10" height="5"/><path class="s n" d="M10 40 H24 M10 54 H30 M90 62 H110"/>'
 };
-/*PHOTOS*/const PHOTOS = {"A1":[{"f":"a1-03.webp","c":"Bois en limite de site, séparé par une simple clôture","a":"Jonathan Billinger","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Edge_of_Leworthy_Plantation_-_geograph.org.uk_-_697939.jpg"},{"f":"a1-05.webp","c":"Prairie bordée d'un bois","a":"Jebulon","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Prairie_et_for%C3%AAt_parc_Champs_sur_Marne.jpg"}],"A2":[{"f":"a2-00.webp","c":"Étang à quelques dizaines de mètres des bâtiments","a":"Havang(nl)","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Berville-la-Campagne_(Eure,_Fr)_%C3%A9tang_et_lavoir.JPG"},{"f":"a2-02.webp","c":"Plan d'eau entouré de végétation","a":"Pierre André","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Rieulay_(Marchiennes-Campagne)_terril_des_Argales_(2).JPG"}],"V1":[{"f":"v1-01.webp","c":"Ancien site industriel reconquis par l'herbe et les arbres","a":"JERRYE & ROY KLOTZ MD","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:ELKINS_COAL_AND_COKE_COMPANY_HISTORIC_DISTRICT.jpg"},{"f":"v1-02.webp","c":"Ancienne voie envahie par la végétation","a":"milovtim","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Russia,_Sankt_Petersburg,_Kronshtadt,_Saint_Petersburg,_Makarovskaya_ulitsa,_1_%D0%A3_-_Petrovsky_dock_WMID4249941.jpg"}],"V2":[{"f":"v2-01.webp","c":"Vieux chêne isolé, plus haut qu'une maison","a":"Keith Evans","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Old_Oak_Tree_-_geograph.org.uk_-_1634924.jpg"},{"f":"v2-07.webp","c":"Grand platane près d'un bâtiment","a":"Z thomas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Platane-naturdenkmal-senftenbergtheaterhof_-_2.jpeg"}],"V2b":[{"f":"v2b-04.webp","c":"Alignement de vieux arbres le long d'une allée","a":"Derek Voller","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Avenue_of_old_pollarded_trees,_Lytes_Cary_Manor,_Somerset_-_geograph.org.uk_-_4953790.jpg","t":"Alignement"},{"f":"v2b-00.webp","c":"Double alignement d'arbres en ville","a":"Robert Lamb","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:View_of_an_avenue_of_trees_on_Old_Street_-_geograph.org.uk_-_4940763.jpg","t":"Alignement"}],"V3":[{"f":"v3-trou-01.webp","c":"Trou rond creusé par un pic dans le tronc","a":"Wilfredor","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Woodpecker_hole_in_a_trunk,_Quebec_City.jpg","t":"Trou de pic"},{"f":"v3-trou-05.webp","c":"Arbre mort percé d'un trou d'envol","a":"Dietmar Rabich","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Makalali_Game_Reserve_(ZA),_Einflugloch_--_2024_--_1923.jpg","t":"Trou"},{"f":"v3-fente2-02.webp","c":"Longue fente verticale dans le tronc","a":"Rosser1954 Roger Griffith","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Frost_crack_and_wood.JPG","t":"Fente"},{"f":"v3-fente2-05.webp","c":"Fente ouverte à la base du tronc","a":"Rosser1954 Roger Griffith","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Frost_crack_initiation_point.JPG","t":"Fente"},{"f":"v3-ecorce2-01.webp","c":"Écorce qui se décolle autour d'une zone de bois à nu","a":"Natalka Ukraine","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Dead_Salix_tree_trunk_bare_internal_wood_in_Dnipro_by_baby-bear.org_series_01.jpg","t":"Écorce décollée"},{"f":"v3-ecorce2-00.webp","c":"Arbre mort dont l'écorce se détache en lanières","a":"Ross Dunn","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Snag_at_the_Wildlife_Garden_(42263673541).jpg","t":"Écorce décollée"},{"f":"v3-lierre-02.webp","c":"Tronc entièrement couvert de lierre","a":"Joseph Mischyshyn","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bunratty_Park_-_Ivy_Covered_Tree_Trunk_near_Site_%5E14_-_geograph.org.uk_-_3050279.jpg","t":"Lierre dense"},{"f":"v3-lierre-03.webp","c":"Lierre épais enroulé autour du tronc","a":"pam fray","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Ivy-covered_tree_trunk_in_Oare_Gunpowder_Works_Country_Park_-_geograph.org.uk_-_3544934.jpg","t":"Lierre dense"}],"V4":[{"f":"v4-01.webp","c":"Haie entre deux champs","a":"Lewis Clarke","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Mid_Devon_,_Countryside_over_the_Hedgerow_-_geograph.org.uk_-_1255429.jpg"},{"f":"v4-2-14.webp","c":"Roncier","a":"Bob Harvey","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bramble_patch_-_geograph.org.uk_-_7205335.jpg"},{"f":"v4-2-06.webp","c":"Haie de ronces le long d'un chemin","a":"Maja Dumat from Deutschland (Germany)","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Brombeerhecke_(15303161598).jpg"}],"V4b":[{"f":"v4b-01.webp","c":"Haie épaisse qu'on ne peut pas traverser","a":"Jonathan Hutchins","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Footpath_plunging_into_dense_hedgerow_-_geograph.org.uk_-_7669448.jpg","t":"Haie importante"},{"f":"v4-2-13.webp","c":"Fourré de ronces sur toute la longueur d'un terrain","a":"David Pashley","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bramble_patch_-_geograph.org.uk_-_7315751.jpg","t":"Fourré important"},{"f":"v4b-07.webp","c":"Fourré arbustif dense","a":"Industrees","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Broekstruweel_uit_de_Franguletea.jpg","t":"Fourré important"}],"V5":[{"f":"v5-2-04.webp","c":"Friche herbacée et arbustive autour d'un bâtiment","a":"Velvet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lille_friche_rue_jules_noutour.jpg"},{"f":"v5-2-05.webp","c":"Herbes hautes jamais fauchées sur une ancienne usine","a":"VVVCFFrance","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Haubourdin_friche_de_l%27ancienne_usine_Lever_(septemebre_2019).jpg"}],"V5b":[{"f":"v5-2-03.webp","c":"Grande étendue d'herbe sèche non entretenue","a":"Jonaskreische","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Silbergrasflur_K%C3%B6nigsbr%C3%BCcker_Heide.JPG","t":"Grande surface"},{"f":"v5-2-07.webp","c":"Ancienne cour d'usine laissée en herbe","a":"Ji-Elle","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Senones-Friche_industrielle_(4).jpg","t":"Grande surface"}],"E1":[{"f":"e1-13.webp","c":"Bassin de rétention en bordure de zone commerciale","a":"Gabriel Picard","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bassin_de_r%C3%A9tention_Autoroute_40_-_Sortie_320.jpg"},{"f":"e1-09.webp","c":"Fossé en eau envahi par la végétation","a":"Chabe01","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Cours_Eau_Foss%C3%A9_Enceinte_Pont_Veyle_8.jpg"},{"f":"e1-16.webp","c":"Bassin de rétention à sec : il compte aussi","a":"Normand Lemieux","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bassin_de_r%C3%A9tention_sec_-_Avizo_Experts-Conseils.jpg"}],"E2":[{"f":"e2-oui-02.webp","c":"Mare aux berges en pente douce, couvertes de roseaux","a":"Jonathan Wilkins","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Northern_pond_-_geograph.org.uk_-_980837.jpg","t":"Répondre Oui"},{"f":"e2-oui-00.webp","c":"Mare peu à peu envahie par les roseaux","a":"Gary Rogers","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pond_taken_over_by_reeds_at_Stanley_Bank_-_geograph.org.uk_-_5370865.jpg","t":"Répondre Oui"},{"f":"e1-12.webp","c":"Bassin aux bords bétonnés et à pic","a":"Velvet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lille_lomme_bassin_rue_lompret.jpg","t":"Répondre Non","no":1},{"f":"e2-non2-11.webp","c":"Bassin bétonné, sans végétation","a":"Tdorante10","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Banga_National_HS_SoCo_td_(2019-12-18)_01.jpg","t":"Répondre Non","no":1}],"E3":[{"f":"e3-2-06.webp","c":"Ornières remplies d'eau sur un chemin de terre","a":"peterichman from York, Yorkshire","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Puddle_on_the_track_...Portugal_(33302067164).jpg"},{"f":"e3-2-10.webp","c":"Eau stagnante dans les ornières d'un chemin agricole","a":"Acabashi","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:A_farm_track_in_the_Lincolnshire_Vales,_South_Kesteven,_England.jpg"},{"f":"e3-2-02.webp","c":"Flaque boueuse dans un creux du sol","a":"Dietmar Rabich","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Silbersee_III,_Pf%C3%BCtze_--_2020_--_7714.jpg"}],"E4":[{"f":"e4-15.webp","c":"Roseaux : hautes tiges surmontées d'un plumet","a":"Lendskaip","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Reedbed_of_the_subassociation_Typho-Phragmitetum_thelypteridetosum.jpg","t":"Roseaux"},{"f":"e4-13.webp","c":"Bande de roseaux en bord d'eau","a":"Industrees","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:A_reedbed_fringe_(with_Miscanthus_sacchariflorus).jpg","t":"Roseaux"},{"f":"e4-06.webp","c":"Touffe de joncs : tiges fines vert foncé, sans feuilles","a":"Dominicus Johannes Bergsma","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Pitrus_(Juncus_effusus)_06.JPG","t":"Joncs"}],"E4b":[{"f":"e4b-00.webp","c":"Roselière dense en bord d'étang","a":"Stimoroll","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Staw_Borki_Katowice_Jesie%C5%84.jpg","t":"Zone dense"},{"f":"e4b-02.webp","c":"Grande roselière","a":"N Chadwick","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Reed_bed,_Cliffe_Marshes_-_geograph.org.uk_-_2312850.jpg","t":"Zone dense"},{"f":"e4b-06.webp","c":"Roselière dans un fossé de drainage","a":"Evelyn Simak","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Reed_bed_in_drainage_channel,_Barsham_Marshes_-_geograph.org.uk_-_3338346.jpg","t":"Zone dense"}],"B2":[{"f":"b2-01.webp","c":"Bâtiment agricole abandonné","a":"Basotxerri","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ascain_-_Caser%C3%ADo_abandonado_02.jpg"},{"f":"b2-16.webp","c":"Entrepôt ancien","a":"David Smith","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Old_warehouse_by_Exeter_Canal_-_geograph.org.uk_-_5374113.jpg"},{"f":"b2-09.webp","c":"Grange en bois","a":"Agnieszka Kwiecień, Nova","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Stasz%C3%B3w_ul_Armii_Krajowej_stodo%C5%82a.jpg"}],"B3":[{"f":"b3-05.webp","c":"Comble vide sous la charpente","a":"Tinss","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Convent_of_the_Redemptoristines_attic.jpg","t":"Comble"},{"f":"b3-00.webp","c":"Étage abandonné","a":"Thomas Wensing","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Abandoned_Attic_(15619438564).jpg","t":"Local vide"},{"f":"b3-20.webp","c":"Cave voûtée","a":"P.poschadel","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Goussainville_(95),_caves_de_l%27ancien_ch%C3%A2teau,_1%C3%A8re_cave_vo%C3%BBt%C3%A9e_en_berceau,_vue_vers_l%27ouest.jpg","t":"Cave"}],"B4":[{"f":"b4-3-00.webp","c":"Tuiles manquantes : le toit est ouvert","a":"Andy Beecroft","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Leaking_Roof_-_geograph.org.uk_-_2515793.jpg","t":"Toiture"},{"f":"b4-3-02.webp","c":"Débord de toit abîmé, avec des vides sous les tuiles","a":"ILA-boy","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Spanish_roof_Mallorca_Spain_2008_2.JPG","t":"Débord de toit"},{"f":"b4-2-02.webp","c":"Mur fissuré et percé","a":"Josef Moser","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Schwarzenbach_Mauerriss.JPG","t":"Fissure"},{"f":"b4-08.webp","c":"Fenêtre aux vitres cassées","a":"W.carter","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Broken_window_in_Broberg_2.jpg","t":"Ouverture"}],"B1":[{"f":"b1-03.webp","c":"Tas de pierres dans une prairie","a":"William Bartlett","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pile_of_stones_-_geograph.org.uk_-_261764.jpg"},{"f":"b1-09.webp","c":"Tas de gravats sur un terrain en friche","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06281_RAW-Export.png"},{"f":"b1-15.webp","c":"Muret de pierres sèches","a":"Lairich Rig","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dry-stone_wall_-_geograph.org.uk_-_2394857.jpg"},{"f":"b1-22.webp","c":"Tas de bois","a":"Peter McDermott","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Log_Pile_-_geograph.org.uk_-_764132.jpg"}],"B1b":[{"f":"b1-15.webp","c":"Muret de pierres sur une grande longueur","a":"Lairich Rig","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dry-stone_wall_-_geograph.org.uk_-_2394857.jpg","t":"Murets"},{"f":"b1-09.webp","c":"Plusieurs tas de gravats","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06281_RAW-Export.png","t":"Plusieurs tas"}],"S1":[{"f":"s1-3-07.webp","c":"Terre-plein de terre et de gravier, sans circulation","a":"Steven Brown","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Gravel_yard_in_St_John%27s_-_geograph.org.uk_-_4944861.jpg"},{"f":"s1-2-00.webp","c":"Sol sableux nu avec quelques plantes","a":"Patrice77","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Nsg_kiesgrube_wuestmark_1.jpg"}],"S1b":[{"f":"b1-11.webp","c":"Grande parcelle de sol nu après démolition","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06286_RAW-Export_cens.png","t":"Grande surface"},{"f":"v5-2-09.webp","c":"Friche industrielle démolie : gravats et sol nu","a":"Rémi Jouan, F. Lamiot","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Friche_industrielle_Rhodia_canal_de_la_De%C3%BBle_Saint-Andr%C3%A9-lez-Lille2007.jpg","t":"Grande surface"},{"f":"s1-2-03.webp","c":"Ancienne sablière : sable nu autour d'une mare","a":"Patrice77","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Nsg_kiesgrube_wuestmark_3.jpg","t":"Grande surface"}],"F1":[{"f":"f1-boue-09.webp","c":"Nids d'hirondelles en boue sous un débord de toit","a":"mattbuck","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Sea_Mills_railway_station_MMB_36.jpg","t":"Nid en boue"},{"f":"f1-boue-01.webp","c":"Nid d'hirondelle de fenêtre, une coupe de boue fermée","a":"ToprakM","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Delichon_urbicum_in_Cyprus.jpg","t":"Nid en boue"},{"f":"f1-boue-11.webp","c":"Nid d'hirondelle rustique sur une poutre","a":"Michael Gäbler","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Hirundo_rustica_(Linnaeus,_1758).jpg","t":"Nid en boue"},{"f":"f1-veg-10.webp","c":"Nid dans la fourche d'un arbre","a":"Dezinformator15","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Blackbird_nest_2_eggs.jpg","t":"Nid dans la végétation"},{"f":"f1-veg-03.webp","c":"Nid caché dans une haie","a":"nottsexminer","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dunnock_(Hedge_Sparrow)_Nest_16-05-10_(4675986960).jpg","t":"Nid dans la végétation"}],"F9":[{"f":"f9-04.webp","c":"Martinets qui tournent en criant au-dessus des toits, de mai à juillet","a":"Marrabbio2","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Apus_apus_in_Cislago_(VA).jpg","t":"Martinets"},{"f":"f9-06.webp","c":"Hirondelle qui sort de son nid sous le toit","a":"4028mdk09","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Abflug_Delichon_urbicum_April_2012.JPG","t":"Va-et-vient au nid"},{"f":"f9-05.webp","c":"Hirondelle en vol autour des bâtiments","a":"Sergiosase","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:1._%D0%9F%D0%BE%D0%BB%D1%91%D1%82_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9_%D0%BB%D0%B0%D1%81%D1%82%D0%BE%D1%87%D0%BA%D0%B8.JPG","t":"Hirondelles"},{"f":"f9-16.webp","c":"Petit gravelot : court sur le sol nu et crie quand on approche","a":"Jac. Janssen from Baarlo lb, NL","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:20160417_066_Kessel_Weerdbeemden_Kleine_plevier_(25877485304).jpg","t":"Oiseau au sol"}],"F2":[{"f":"f2-03.webp","c":"Pipistrelles serrées sous une charpente","a":"Mnolf","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Pipistrellus_pipistrellus,_nursery_roost.jpg"},{"f":"f2-02.webp","c":"Pipistrelle, la plus courante, de la taille d'un pouce","a":"Gilles San Martin from Namur, Belgium","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pipistrellus_pipistrellus_(5933130195).jpg"},{"f":"f2-07.webp","c":"Petit rhinolophe suspendu, enveloppé dans ses ailes","a":"Falcoperegrinus (Matthieu Gauvain)","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Rhinolophus_hipposideros,_SlS.jpg"}],"F3":[{"f":"f3-00.webp","c":"Hérisson d'Europe","a":"Michael Gäbler","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg"},{"f":"f3-06.webp","c":"Écureuil roux","a":"Peter Trimming","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg"}],"F4":[{"f":"f4-02.webp","c":"Crapaud commun","a":"George Chernilevsky","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Bufo_bufo_2009_G1.jpg"},{"f":"f4-08.webp","c":"Grenouille rousse","a":"Holger Krisp","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Grasfrosch-Rana-temporaria-side.jpg"},{"f":"f4-16.webp","c":"Têtards","a":"philandju","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Tadpoles_galore_-_geograph.org.uk_-_7187803.jpg"}],"F5":[{"f":"f5-05.webp","c":"Lézard des murailles au soleil sur un mur","a":"Syrio","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Podarcis_muralis_Piazzo_02.jpg"},{"f":"f5-07.webp","c":"Couleuvre helvétique","a":"Benny Trapp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:BennyTrapp_Natrix_helvetica.jpg"},{"f":"f5-16.webp","c":"Orvet : un lézard sans pattes, inoffensif","a":"Diego Delso","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Luci%C3%B3n_(Anguis_fragilis),_Jurata,_Pen%C3%ADnsula_de_Hel,_Polonia,_2013-05-24,_DD_04.jpg"}],"F6":[{"f":"f6-00.webp","c":"Anax empereur, une grande libellule","a":"Quartl","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Anax_imperator_qtl2.jpg"},{"f":"f6-13.webp","c":"Caloptéryx éclatant, une demoiselle","a":"Georg Slickers","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Calopteryx_splendens_20050729_504.jpg"}],"F7":[{"f":"f7-03.webp","c":"Criquet des pâtures","a":"Quartl","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Chorthippus_parallelus_qtl3.jpg"},{"f":"f7-07.webp","c":"Decticelle bariolée","a":"Charles J. Sharp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Roesel%27s_bush-cricket_(Metrioptera_roeselii_diluta)_male.jpg"}],"F8":[{"f":"f8-04.webp","c":"Myrtil, un papillon brun très commun","a":"Charles J. Sharp","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Meadow_brown_(Maniola_jurtina)_male_underside.jpg"},{"f":"f8-06.webp","c":"Paon du jour","a":"Korall","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Inachis_io_Lill-Jansskogen.JPG"},{"f":"f8-12.webp","c":"Chenille de Paon du jour","a":"Charles J. Sharp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Peacock_(Aglais_io)_caterpillar_Ruggeller_Riet.jpg"}]};/*/PHOTOS*/
+/*PHOTOS*/const PHOTOS = {"A1":[{"f":"a1-03.webp","c":"Bois en limite de site, séparé par une simple clôture","a":"Jonathan Billinger","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Edge_of_Leworthy_Plantation_-_geograph.org.uk_-_697939.jpg"},{"f":"a1-05.webp","c":"Prairie bordée d'un bois","a":"Jebulon","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Prairie_et_for%C3%AAt_parc_Champs_sur_Marne.jpg"}],"A2":[{"f":"a2-00.webp","c":"Étang à quelques dizaines de mètres des bâtiments","a":"Havang(nl)","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Berville-la-Campagne_(Eure,_Fr)_%C3%A9tang_et_lavoir.JPG"},{"f":"a2-02.webp","c":"Plan d'eau entouré de végétation","a":"Pierre André","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Rieulay_(Marchiennes-Campagne)_terril_des_Argales_(2).JPG"}],"V1":[{"f":"v1-01.webp","c":"Ancien site industriel reconquis par l'herbe et les arbres","a":"JERRYE & ROY KLOTZ MD","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:ELKINS_COAL_AND_COKE_COMPANY_HISTORIC_DISTRICT.jpg"},{"f":"v1-02.webp","c":"Ancienne voie envahie par la végétation","a":"milovtim","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Russia,_Sankt_Petersburg,_Kronshtadt,_Saint_Petersburg,_Makarovskaya_ulitsa,_1_%D0%A3_-_Petrovsky_dock_WMID4249941.jpg"}],"V2":[{"f":"v2-01.webp","c":"Vieux chêne isolé, plus haut qu'une maison","a":"Keith Evans","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Old_Oak_Tree_-_geograph.org.uk_-_1634924.jpg"},{"f":"v2-07.webp","c":"Grand platane près d'un bâtiment","a":"Z thomas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Platane-naturdenkmal-senftenbergtheaterhof_-_2.jpeg"}],"V2b":[{"f":"v2b-04.webp","c":"Alignement de vieux arbres le long d'une allée","a":"Derek Voller","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Avenue_of_old_pollarded_trees,_Lytes_Cary_Manor,_Somerset_-_geograph.org.uk_-_4953790.jpg","t":"Alignement"},{"f":"v2b-00.webp","c":"Double alignement d'arbres en ville","a":"Robert Lamb","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:View_of_an_avenue_of_trees_on_Old_Street_-_geograph.org.uk_-_4940763.jpg","t":"Alignement"}],"V3":[{"f":"v3-trou-01.webp","c":"Trou rond creusé par un pic dans le tronc","a":"Wilfredor","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Woodpecker_hole_in_a_trunk,_Quebec_City.jpg","t":"Trou de pic"},{"f":"v3-trou-05.webp","c":"Arbre mort percé d'un trou d'envol","a":"Dietmar Rabich","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Makalali_Game_Reserve_(ZA),_Einflugloch_--_2024_--_1923.jpg","t":"Trou"},{"f":"v3-fente2-02.webp","c":"Longue fente verticale dans le tronc","a":"Rosser1954 Roger Griffith","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Frost_crack_and_wood.JPG","t":"Fente"},{"f":"v3-fente2-05.webp","c":"Fente ouverte à la base du tronc","a":"Rosser1954 Roger Griffith","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Frost_crack_initiation_point.JPG","t":"Fente"},{"f":"v3-ecorce2-01.webp","c":"Écorce qui se décolle autour d'une zone de bois à nu","a":"Natalka Ukraine","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Dead_Salix_tree_trunk_bare_internal_wood_in_Dnipro_by_baby-bear.org_series_01.jpg","t":"Écorce décollée"},{"f":"v3-ecorce2-00.webp","c":"Arbre mort dont l'écorce se détache en lanières","a":"Ross Dunn","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Snag_at_the_Wildlife_Garden_(42263673541).jpg","t":"Écorce décollée"},{"f":"v3-lierre-02.webp","c":"Tronc entièrement couvert de lierre","a":"Joseph Mischyshyn","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bunratty_Park_-_Ivy_Covered_Tree_Trunk_near_Site_%5E14_-_geograph.org.uk_-_3050279.jpg","t":"Lierre dense"},{"f":"v3-lierre-03.webp","c":"Lierre épais enroulé autour du tronc","a":"pam fray","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Ivy-covered_tree_trunk_in_Oare_Gunpowder_Works_Country_Park_-_geograph.org.uk_-_3544934.jpg","t":"Lierre dense"}],"V4":[{"f":"v4-01.webp","c":"Haie entre deux champs","a":"Lewis Clarke","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Mid_Devon_,_Countryside_over_the_Hedgerow_-_geograph.org.uk_-_1255429.jpg"},{"f":"v4-2-14.webp","c":"Roncier","a":"Bob Harvey","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bramble_patch_-_geograph.org.uk_-_7205335.jpg"},{"f":"v4-2-06.webp","c":"Haie de ronces le long d'un chemin","a":"Maja Dumat from Deutschland (Germany)","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Brombeerhecke_(15303161598).jpg"}],"V4b":[{"f":"v4b-01.webp","c":"Haie épaisse qu'on ne peut pas traverser","a":"Jonathan Hutchins","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Footpath_plunging_into_dense_hedgerow_-_geograph.org.uk_-_7669448.jpg","t":"Haie importante"},{"f":"v4-2-13.webp","c":"Fourré de ronces sur toute la longueur d'un terrain","a":"David Pashley","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bramble_patch_-_geograph.org.uk_-_7315751.jpg","t":"Fourré important"},{"f":"v4b-07.webp","c":"Fourré arbustif dense","a":"Industrees","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Broekstruweel_uit_de_Franguletea.jpg","t":"Fourré important"}],"V5":[{"f":"v5-2-04.webp","c":"Friche herbacée et arbustive autour d'un bâtiment","a":"Velvet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lille_friche_rue_jules_noutour.jpg"},{"f":"v5-2-05.webp","c":"Herbes hautes jamais fauchées sur une ancienne usine","a":"VVVCFFrance","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Haubourdin_friche_de_l%27ancienne_usine_Lever_(septemebre_2019).jpg"}],"V5b":[{"f":"v5-2-03.webp","c":"Grande étendue d'herbe sèche non entretenue","a":"Jonaskreische","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Silbergrasflur_K%C3%B6nigsbr%C3%BCcker_Heide.JPG","t":"Grande surface"},{"f":"v5-2-07.webp","c":"Ancienne cour d'usine laissée en herbe","a":"Ji-Elle","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Senones-Friche_industrielle_(4).jpg","t":"Grande surface"}],"E1":[{"f":"e1-13.webp","c":"Bassin de rétention en bordure de zone commerciale","a":"Gabriel Picard","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bassin_de_r%C3%A9tention_Autoroute_40_-_Sortie_320.jpg"},{"f":"e1-09.webp","c":"Fossé en eau envahi par la végétation","a":"Chabe01","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Cours_Eau_Foss%C3%A9_Enceinte_Pont_Veyle_8.jpg"},{"f":"e1-16.webp","c":"Bassin de rétention à sec : il compte aussi","a":"Normand Lemieux","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bassin_de_r%C3%A9tention_sec_-_Avizo_Experts-Conseils.jpg"}],"E2":[{"f":"e2-oui-02.webp","c":"Mare aux berges en pente douce, couvertes de roseaux","a":"Jonathan Wilkins","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Northern_pond_-_geograph.org.uk_-_980837.jpg","t":"Répondre Oui"},{"f":"e2-oui-00.webp","c":"Mare peu à peu envahie par les roseaux","a":"Gary Rogers","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pond_taken_over_by_reeds_at_Stanley_Bank_-_geograph.org.uk_-_5370865.jpg","t":"Répondre Oui"},{"f":"e1-12.webp","c":"Bassin aux bords bétonnés et à pic","a":"Velvet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lille_lomme_bassin_rue_lompret.jpg","t":"Répondre Non","no":1},{"f":"e2-non2-11.webp","c":"Bassin bétonné, sans végétation","a":"Tdorante10","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Banga_National_HS_SoCo_td_(2019-12-18)_01.jpg","t":"Répondre Non","no":1}],"E3":[{"f":"e3-2-06.webp","c":"Ornières remplies d'eau sur un chemin de terre","a":"peterichman from York, Yorkshire","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Puddle_on_the_track_...Portugal_(33302067164).jpg"},{"f":"e3-2-10.webp","c":"Eau stagnante dans les ornières d'un chemin agricole","a":"Acabashi","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:A_farm_track_in_the_Lincolnshire_Vales,_South_Kesteven,_England.jpg"},{"f":"e3-2-02.webp","c":"Flaque boueuse dans un creux du sol","a":"Dietmar Rabich","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Silbersee_III,_Pf%C3%BCtze_--_2020_--_7714.jpg"}],"E4":[{"f":"e4-15.webp","c":"Roseaux : hautes tiges surmontées d'un plumet","a":"Lendskaip","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Reedbed_of_the_subassociation_Typho-Phragmitetum_thelypteridetosum.jpg","t":"Roseaux"},{"f":"e4-13.webp","c":"Bande de roseaux en bord d'eau","a":"Industrees","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:A_reedbed_fringe_(with_Miscanthus_sacchariflorus).jpg","t":"Roseaux"},{"f":"e4-06.webp","c":"Touffe de joncs : tiges fines vert foncé, sans feuilles","a":"Dominicus Johannes Bergsma","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Pitrus_(Juncus_effusus)_06.JPG","t":"Joncs"}],"E4b":[{"f":"e4b-00.webp","c":"Roselière dense en bord d'étang","a":"Stimoroll","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Staw_Borki_Katowice_Jesie%C5%84.jpg","t":"Zone dense"},{"f":"e4b-02.webp","c":"Grande roselière","a":"N Chadwick","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Reed_bed,_Cliffe_Marshes_-_geograph.org.uk_-_2312850.jpg","t":"Zone dense"},{"f":"e4b-06.webp","c":"Roselière dans un fossé de drainage","a":"Evelyn Simak","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Reed_bed_in_drainage_channel,_Barsham_Marshes_-_geograph.org.uk_-_3338346.jpg","t":"Zone dense"}],"B2":[{"f":"b2-01.webp","c":"Bâtiment agricole abandonné","a":"Basotxerri","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ascain_-_Caser%C3%ADo_abandonado_02.jpg"},{"f":"b2-16.webp","c":"Entrepôt ancien","a":"David Smith","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Old_warehouse_by_Exeter_Canal_-_geograph.org.uk_-_5374113.jpg"},{"f":"b2-09.webp","c":"Grange en bois","a":"Agnieszka Kwiecień, Nova","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Stasz%C3%B3w_ul_Armii_Krajowej_stodo%C5%82a.jpg"}],"B3":[{"f":"b3-05.webp","c":"Comble vide sous la charpente","a":"Tinss","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Convent_of_the_Redemptoristines_attic.jpg","t":"Comble"},{"f":"b3-00.webp","c":"Étage abandonné","a":"Thomas Wensing","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Abandoned_Attic_(15619438564).jpg","t":"Local vide"},{"f":"b3-20.webp","c":"Cave voûtée","a":"P.poschadel","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Goussainville_(95),_caves_de_l%27ancien_ch%C3%A2teau,_1%C3%A8re_cave_vo%C3%BBt%C3%A9e_en_berceau,_vue_vers_l%27ouest.jpg","t":"Cave"}],"B4":[{"f":"b4-3-00.webp","c":"Tuiles manquantes : le toit est ouvert","a":"Andy Beecroft","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Leaking_Roof_-_geograph.org.uk_-_2515793.jpg","t":"Toiture"},{"f":"b4-3-02.webp","c":"Débord de toit abîmé, avec des vides sous les tuiles","a":"ILA-boy","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Spanish_roof_Mallorca_Spain_2008_2.JPG","t":"Débord de toit"},{"f":"b4-2-02.webp","c":"Mur fissuré et percé","a":"Josef Moser","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Schwarzenbach_Mauerriss.JPG","t":"Fissure"},{"f":"b4-08.webp","c":"Fenêtre aux vitres cassées","a":"W.carter","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Broken_window_in_Broberg_2.jpg","t":"Ouverture"}],"B1":[{"f":"b1-03.webp","c":"Tas de pierres dans une prairie","a":"William Bartlett","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pile_of_stones_-_geograph.org.uk_-_261764.jpg"},{"f":"b1-09.webp","c":"Tas de gravats sur un terrain en friche","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06281_RAW-Export.png"},{"f":"b1-15.webp","c":"Muret de pierres sèches","a":"Lairich Rig","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dry-stone_wall_-_geograph.org.uk_-_2394857.jpg"},{"f":"b1-22.webp","c":"Tas de bois","a":"Peter McDermott","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Log_Pile_-_geograph.org.uk_-_764132.jpg"}],"B1b":[{"f":"b1-15.webp","c":"Muret de pierres sur une grande longueur","a":"Lairich Rig","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dry-stone_wall_-_geograph.org.uk_-_2394857.jpg","t":"Murets"},{"f":"b1-09.webp","c":"Plusieurs tas de gravats","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06281_RAW-Export.png","t":"Plusieurs tas"}],"S1":[{"f":"s1-3-07.webp","c":"Terre-plein de terre et de gravier, sans circulation","a":"Steven Brown","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Gravel_yard_in_St_John%27s_-_geograph.org.uk_-_4944861.jpg"},{"f":"s1-2-00.webp","c":"Sol sableux nu avec quelques plantes","a":"Patrice77","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Nsg_kiesgrube_wuestmark_1.jpg"}],"S1b":[{"f":"b1-11.webp","c":"Grande parcelle de sol nu après démolition","a":"PantheraLeo1359531","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Brachfl%C3%A4che_Strau%C3%9F-Areal_20221101_HOF06286_RAW-Export_cens.png","t":"Grande surface"},{"f":"v5-2-09.webp","c":"Friche industrielle démolie : gravats et sol nu","a":"Rémi Jouan, F. Lamiot","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Friche_industrielle_Rhodia_canal_de_la_De%C3%BBle_Saint-Andr%C3%A9-lez-Lille2007.jpg","t":"Grande surface"},{"f":"s1-2-03.webp","c":"Ancienne sablière : sable nu autour d'une mare","a":"Patrice77","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Nsg_kiesgrube_wuestmark_3.jpg","t":"Grande surface"}],"F1":[{"f":"f1-boue-09.webp","c":"Nids d'hirondelles en boue sous un débord de toit","a":"mattbuck","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Sea_Mills_railway_station_MMB_36.jpg","t":"Nid en boue"},{"f":"f1-boue-01.webp","c":"Nid d'hirondelle de fenêtre, une coupe de boue fermée","a":"ToprakM","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Delichon_urbicum_in_Cyprus.jpg","t":"Nid en boue"},{"f":"f1-boue-11.webp","c":"Nid d'hirondelle rustique sur une poutre","a":"Michael Gäbler","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Hirundo_rustica_(Linnaeus,_1758).jpg","t":"Nid en boue"},{"f":"f1-veg-10.webp","c":"Nid dans la fourche d'un arbre","a":"Dezinformator15","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Blackbird_nest_2_eggs.jpg","t":"Nid dans la végétation"},{"f":"f1-veg-03.webp","c":"Nid caché dans une haie","a":"nottsexminer","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Dunnock_(Hedge_Sparrow)_Nest_16-05-10_(4675986960).jpg","t":"Nid dans la végétation"}],"F9":[{"f":"f9-04.webp","c":"Martinets qui tournent en criant au-dessus des toits, de mai à juillet","a":"Marrabbio2","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Apus_apus_in_Cislago_(VA).jpg","t":"Martinets"},{"f":"f9-06.webp","c":"Hirondelle qui sort de son nid sous le toit","a":"4028mdk09","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Abflug_Delichon_urbicum_April_2012.JPG","t":"Va-et-vient au nid"},{"f":"f9-05.webp","c":"Hirondelle en vol autour des bâtiments","a":"Sergiosase","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:1._%D0%9F%D0%BE%D0%BB%D1%91%D1%82_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9_%D0%BB%D0%B0%D1%81%D1%82%D0%BE%D1%87%D0%BA%D0%B8.JPG","t":"Hirondelles"},{"f":"f9-16.webp","c":"Petit gravelot : court sur le sol nu et crie quand on approche","a":"Jac. Janssen from Baarlo lb, NL","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:20160417_066_Kessel_Weerdbeemden_Kleine_plevier_(25877485304).jpg","t":"Oiseau au sol"}],"F2":[{"f":"f2-03.webp","c":"Pipistrelles serrées sous une charpente","a":"Mnolf","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Pipistrellus_pipistrellus,_nursery_roost.jpg"},{"f":"f2-02.webp","c":"Pipistrelle, la plus courante, de la taille d'un pouce","a":"Gilles San Martin from Namur, Belgium","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Pipistrellus_pipistrellus_(5933130195).jpg"},{"f":"f2-07.webp","c":"Petit rhinolophe suspendu, enveloppé dans ses ailes","a":"Falcoperegrinus (Matthieu Gauvain)","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Rhinolophus_hipposideros,_SlS.jpg"}],"F3":[{"f":"f3-00.webp","c":"Hérisson d'Europe","a":"Michael Gäbler","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg"},{"f":"f3-06.webp","c":"Écureuil roux","a":"Peter Trimming","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg"}],"F4":[{"f":"f4-02.webp","c":"Crapaud commun","a":"George Chernilevsky","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Bufo_bufo_2009_G1.jpg"},{"f":"f4-08.webp","c":"Grenouille rousse","a":"Holger Krisp","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Grasfrosch-Rana-temporaria-side.jpg"},{"f":"f4-16.webp","c":"Têtards","a":"philandju","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Tadpoles_galore_-_geograph.org.uk_-_7187803.jpg"}],"F5":[{"f":"f5-05.webp","c":"Lézard des murailles au soleil sur un mur","a":"Syrio","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Podarcis_muralis_Piazzo_02.jpg"},{"f":"f5-07.webp","c":"Couleuvre helvétique","a":"Benny Trapp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:BennyTrapp_Natrix_helvetica.jpg"},{"f":"f5-16.webp","c":"Orvet : un lézard sans pattes, inoffensif","a":"Diego Delso","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Luci%C3%B3n_(Anguis_fragilis),_Jurata,_Pen%C3%ADnsula_de_Hel,_Polonia,_2013-05-24,_DD_04.jpg"}],"F6":[{"f":"f6-00.webp","c":"Anax empereur, une grande libellule","a":"Quartl","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Anax_imperator_qtl2.jpg"},{"f":"f6-13.webp","c":"Caloptéryx éclatant, une demoiselle","a":"Georg Slickers","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Calopteryx_splendens_20050729_504.jpg"}],"F7":[{"f":"f7-03.webp","c":"Criquet des pâtures","a":"Quartl","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Chorthippus_parallelus_qtl3.jpg"},{"f":"f7-07.webp","c":"Decticelle bariolée","a":"Charles J. Sharp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Roesel%27s_bush-cricket_(Metrioptera_roeselii_diluta)_male.jpg"}],"F8":[{"f":"f8-04.webp","c":"Myrtil, un papillon brun très commun","a":"Charles J. Sharp","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Meadow_brown_(Maniola_jurtina)_male_underside.jpg"},{"f":"f8-06.webp","c":"Paon du jour","a":"Korall","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Inachis_io_Lill-Jansskogen.JPG"},{"f":"f8-12.webp","c":"Chenille de Paon du jour","a":"Charles J. Sharp","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Peacock_(Aglais_io)_caterpillar_Ruggeller_Riet.jpg"}],"X1":[{"f":"x-renouee-00.webp","c":"Massif de renouée contre un bâtiment","a":"","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Knotweedstand.JPG","t":"Massif"},{"f":"x-renouee-01.webp","c":"Larges feuilles en cœur, alternées en zigzag","a":"","l":"Domaine public","u":"https://commons.wikimedia.org/wiki/File:Standdetail.JPG","t":"Feuilles"},{"f":"x-renouee-08.webp","c":"Tige creuse tachetée de rouge, comme un bambou","a":"Julia Kruse","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Reynoutria_japonica_stem_(21).jpg","t":"Tige"},{"f":"x-renouee-03.webp","c":"En hiver : tiges sèches brun-roux encore debout","a":"Derek Harper","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Japanese_Knotweed_by_the_Tavy_-_geograph.org.uk_-_1045246.jpg","t":"Hiver"}],"X2":[{"f":"x-ailante-11.webp","c":"Grandes feuilles composées de nombreuses folioles","a":"Luis Fernández García","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ailanthus_altissima_20200721a.jpg","t":"Feuilles"},{"f":"x-ailante-06.webp","c":"Jeune ailante au pied d'une clôture, sur gravier","a":"Stefan.lefnaer","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ailanthus_altissima_%2B_Falcaria_vulgaris_%2B_Melica_transsilvanica_(subsp._transsilvanica)_sl1.jpg","t":"Rejet"},{"f":"x-ailante-03.webp","c":"Jeune arbre près d'une maison","a":"AnRo0002","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:20180921Ailanthus_altissima.jpg"}],"X3":[{"f":"x-robinier-04.webp","c":"Feuillage : folioles ovales arrondies","a":"wlcutler","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:20120718_StanleyParkShakespeareGarden_RobiniaPseudoacacia_Cutler_P1270742.jpg","t":"Feuilles"},{"f":"x-robinier-05.webp","c":"Fourré de robiniers en lisière","a":"Famartin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:2016-08-04_13_07_54_Thicket_of_Black_Locust_saplings_between_NW_101_Terrace_and_NW_Polo_Drive_in_Kansas_City,_Platte_County,_Missouri.jpg"}],"X4":[{"f":"x-buddleia-11.webp","c":"Longues grappes de fleurs violettes en été","a":"Agnieszka Kwiecień, Nova","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Buddleja_davidii_Budleja_Davida_2023-07-30_01.jpg","t":"Fleurs"},{"f":"x-buddleia-03.webp","c":"Arbuste en fleurs, feuilles gris-vert","a":"vladtepesh","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:2024-10-12_Buddleja_davidii,_Zhangjiajie,_Hunan,_China_1.jpg"},{"f":"x-buddleia-07.webp","c":"Arbuste avec grappes fanées brunes","a":"AfroBrazilian: Aleksandrs Balodis","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Buddleja_davidii_03.JPG","t":"Fin de saison"}],"X5":[{"f":"x-pampa-07.webp","c":"Touffes à grands plumeaux près des habitations","a":"Filipe Cera","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Cortadeira_Selloana.jpg"},{"f":"x-pampa-05.webp","c":"Touffe isolée sur une friche","a":"Alexkom000","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:2025-11-02_Landscape_near_Nadadouro_2.jpg"}],"X6":[{"f":"x-solidage-10.webp","c":"Peuplement dense en fleurs","a":"松岡明芳","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:2016-10-15_Solidago_canadensis,IN_Sasayama,Hyogo_%E3%82%BB%E3%82%A4%E3%82%BF%E3%82%AB%E3%82%A2%E3%83%AF%E3%83%80%E3%83%81%E3%82%BD%E3%82%A6(%E7%AF%A0%E5%B1%B1%E5%B8%82)_DSCF1299.jpg","t":"Massif"},{"f":"x-solidage-04.webp","c":"Pied fleuri au pied d'un mur","a":"4028mdk09","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Solidago_-_Hohe_Pflanze_in_gelb.jpg"},{"f":"x-solidage-01.webp","c":"Panaches de petites fleurs jaunes","a":"AnRo0002","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:20160826Solidago_canadensis2.jpg","t":"Fleurs"}],"X7":[{"f":"x-senecon-04.webp","c":"Touffe fleurie sur le ballast d'une voie","a":"Kenraiz","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Senecio_inaequidens_kz.jpg"},{"f":"x-senecon-09.webp","c":"Pied au bord d'un trottoir","a":"Katrin Schneider / korina.info","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Korina_2010-06-20_Senecio_inaequidens_1.jpg"},{"f":"x-senecon-07.webp","c":"Fleurs jaunes en forme de marguerite","a":"Anonim Anonim","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Starzec_nier%C3%B3wnoz%C4%99bny_4011_7940.jpg","t":"Fleurs"}],"X8":[{"f":"x-ambroisie-09.webp","c":"Plant : feuilles très découpées, vert franc","a":"Gilles San Martin from Namur, Belgium","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Ambrosia_artemisiifolia_(50743154448).jpg","t":"Feuilles"},{"f":"x-ambroisie-07.webp","c":"Plants sur un sol remanié","a":"Sciencia58","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Ambrosia_artemisifolia_1.jpg"},{"f":"x-ambroisie-11.webp","c":"Épis de petites fleurs vertes en fin d'été","a":"Fritzflohrreynolds","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Ambrosia_artemisiifolia_-_Common_Ragweed.jpg","t":"Floraison"}],"X9":[{"f":"x-balsamine-00.webp","c":"Massif fleuri en bord de cours d'eau","a":"Tess Mattew","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:2025.08.26_Impatiens_glandulifera_in_Druja,_Brasla%C5%AD_District,_Viciebsk_Region_Belarus.jpg","t":"Massif"},{"f":"x-balsamine-05.webp","c":"Peuplement dense sur une berge","a":"Ryan Hodnett","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Himalayan_Balsam_(Kjempespringfr%C3%B8)_(Impatiens_glandulifera)_-_Bod%C3%B8,_Norway_2023-07-17.jpg"},{"f":"x-balsamine-07.webp","c":"Fleurs roses en forme de casque","a":"Enrico Blasutto","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Impatiens_glandulifera_ENBLA01.jpg","t":"Fleurs"}],"X10":[{"f":"x-berce-06.webp","c":"Plante géante avec ombelle blanche","a":"ilya_rudenko","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:0_Heracleum_mantegazzianum,_native,_Mostovsky_District,_Krasnodar_Krai,_Caucasus_Mts,_Russia_2.jpg","t":"Ne pas toucher"},{"f":"x-berce-08.webp","c":"Massif de très grandes feuilles découpées","a":"ilya_rudenko","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:0_Heracleum_mantegazzianum,_native,_Mostovsky_District,_Krasnodar_Krai,_Caucasus_Mts,_Russia_4.jpg"},{"f":"x-berce-03.webp","c":"Tige épaisse au pied des feuilles","a":"anastasiiamerkulova","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:0_Heracleum_mantegazzianum,_native,_Chegemsky_District,_Kabardino-Balkarian_Republic,_Caucasus_Mts,_Russia_4.jpg","t":"Tige"}],"X11":[{"f":"x-jussie-00.webp","c":"Tapis de jussie en fleurs sur un plan d'eau","a":"Irstea","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Jussie-A.DUTARTRE-IRSTEA.jpg","t":"Tapis"},{"f":"x-jussie-07.webp","c":"Tapis vert le long d'une rive","a":"Olivier Pichard","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Ludwigia_grandiflora_saint-mathurin-sur-loire_49_10082007_1.JPG"},{"f":"x-jussie-04.webp","c":"Fleur jaune vif à cinq pétales","a":"Krzysztof Ziarnek, Kenraiz","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ludwigia_grandiflora_kz2.jpg","t":"Fleur"}]};/*/PHOTOS*/
 const gallery = k => {
   const L = PHOTOS[k]; if (!L || !L.length) return "";
   const figs = L.map(p => `<figure class="${p.no ? "no" : ""}"><img src="photos/${p.f}" alt="${esc(p.c)}" loading="lazy" decoding="async" draggable="false">${(p.t || p.no) ? `<span class="tag">${esc(p.t || "Ne compte pas")}</span>` : ""}<figcaption><span class="cap">${esc(p.c)}</span><a class="cr" href="${esc(p.u)}" target="_blank" rel="noopener">Photo : ${esc(p.a)} · ${esc(p.l)}</a></figcaption></figure>`).join("");
@@ -261,6 +301,27 @@ const ANIMALS = [
   { k: "F7", lab: "Criquet, sauterelle", g: 6, d: "Vus ou entendus dans l'herbe, surtout de juillet à septembre." },
   { k: "F8", lab: "Papillon", g: 7, d: "Adulte ou chenille." }
 ];
+const EEE = [
+  { k: "X1", lab: "Renouée asiatique", sci: "Reynoutria spp.", d: "Grandes tiges creuses comme du bambou, souvent tachetées de rouge, de 1 à 3 m ; larges feuilles en cœur ou en pelle, alternées en zigzag sur la tige. Forme des massifs très denses. En hiver, il reste des tiges sèches brun-roux, encore debout.", cons: "Se propage par fragments de racines : terres à ne pas déplacer ni évacuer sans précaution ; gestion longue et coûteuse." },
+  { k: "X2", lab: "Ailante", sci: "Ailanthus altissima", d: "Arbre à pousse très rapide, souvent en rejets serrés sur friches, talus et pieds de murs. Grandes feuilles composées de 11 à 25 folioles, avec une petite dent à la base de chaque foliole ; les feuilles froissées sentent mauvais. Grappes de fruits ailés roux en fin d'été. Se confond avec le frêne ou le noyer : en cas de doute, répondez « pas sûr ».", reg: "Liste des espèces préoccupantes pour l'Union européenne", cons: "Rejette vigoureusement après coupe : gestion à prévoir avant travaux." },
+  { k: "X3", lab: "Robinier faux-acacia", sci: "Robinia pseudoacacia", d: "Arbre aux feuilles composées de folioles ovales arrondies ; rameaux portant des paires d'épines ; grappes de fleurs blanches parfumées en mai ; gousses brunes qui restent en hiver.", cons: "Très répandu et souvent planté ; drageonne après coupe." },
+  { k: "X4", lab: "Buddleia (arbre aux papillons)", sci: "Buddleja davidii", d: "Arbuste des friches, voies ferrées et vieux murs ; longues grappes de fleurs violettes en été ; feuilles allongées, gris-blanc dessous. En hiver, grappes sèches brunes.", cons: "Colonise vite les sols remaniés et les gravats." },
+  { k: "X5", lab: "Herbe de la pampa", sci: "Cortaderia selloana", d: "Grosse touffe de feuilles très longues et coupantes ; grands plumeaux blanc-crème à rosés de la fin de l'été à l'hiver.", cons: "Graines dispersées par le vent sur des kilomètres." },
+  { k: "X6", lab: "Solidage (verge d'or)", sci: "Solidago canadensis, S. gigantea", d: "Tiges dressées de 1 à 2 m en peuplements denses ; panaches de petites fleurs jaunes d'août à octobre ; tiges sèches serrées en hiver.", cons: "Forme des peuplements denses qui étouffent la flore des friches." },
+  { k: "X7", lab: "Séneçon du Cap", sci: "Senecio inaequidens", d: "Petite plante buissonnante de 30 à 60 cm aux feuilles très fines ; nombreuses fleurs jaunes en forme de marguerite presque toute l'année ; bords de routes, voies ferrées, friches caillouteuses.", cons: "Se répand le long des voies et sur les sols remaniés." },
+  { k: "X8", lab: "Ambroisie", sci: "Ambrosia artemisiifolia", d: "Plante de 20 cm à 1,5 m sur terres remuées, chantiers et bords de route ; feuilles très découpées, vert franc sur les deux faces ; tige velue souvent rougeâtre ; épis de petites fleurs vertes en août-septembre. Se confond avec l'armoise, dont les feuilles sont blanches dessous.", risk: "Pollen très allergisant en août-septembre.", reg: "Lutte obligatoire au titre de la santé publique", cons: "Destruction avant floraison à prévoir ; terres contaminées par les graines." },
+  { k: "X9", lab: "Balsamine de l'Himalaya", sci: "Impatiens glandulifera", d: "Grande plante de 1 à 2 m le long des berges et dans les zones humides ; tige rougeâtre presque translucide ; fleurs roses en forme de casque de juillet à octobre. Disparaît en hiver.", reg: "Liste des espèces préoccupantes pour l'Union européenne", cons: "Colonise les berges ; graines projetées et transportées par l'eau." },
+  { k: "X10", lab: "Berce du Caucase", sci: "Heracleum mantegazzianum", d: "Plante géante de 2 à 4 m ; tige épaisse tachée de pourpre ; feuilles très découpées pouvant dépasser 1 m ; immenses ombelles de fleurs blanches en juin-juillet.", risk: "Ne pas toucher : la sève provoque des brûlures graves au soleil.", reg: "Liste des espèces préoccupantes pour l'Union européenne", cons: "Intervention avec équipements de protection." },
+  { k: "X11", lab: "Jussie", sci: "Ludwigia spp.", d: "Plante aquatique qui couvre l'eau et les berges d'un tapis de tiges et de feuilles luisantes ; fleurs jaune vif à cinq pétales de juin à septembre.", reg: "Liste des espèces préoccupantes pour l'Union européenne", cons: "Se propage par fragments : curage et vidange de bassins à encadrer." }
+];
+const EEE_AB = [["pieds", "Quelques pieds"], ["massif", "Un ou plusieurs massifs"], ["etendu", "Une grande partie du site"]];
+const LOCS = [["N", "Nord"], ["S", "Sud"], ["E", "Est"], ["O", "Ouest"], ["C", "Centre"], ["L", "En limite"], ["P", "Partout"]];
+const UNSEEN = [["bat", "Bâtiments fermés"], ["clos", "Zone clôturée ou interdite"], ["veg", "Végétation impénétrable"], ["temps", "Manque de temps"], ["danger", "Zone dangereuse"]];
+const WORKS = [["terr", "Terrassements"], ["debr", "Débroussaillage ou fauche"], ["demo", "Démolition"], ["depot", "Dépôts de matériaux ou de terres"], ["eaux", "Vidange ou curage"]];
+const USES = [["actif", "En activité"], ["arret", "À l'arrêt, vacant"], ["friche", "En friche"], ["chantier", "Chantier"]];
+const SURF = [["s1", "Moins de 1 ha"], ["s5", "1 à 5 ha"], ["s20", "5 à 20 ha"], ["s99", "Plus de 20 ha"]];
+const METEO = [["sol", "Soleil"], ["nua", "Nuageux"], ["pluie", "Pluie"], ["vent", "Vent fort"]];
+const lab = (L, v) => (L.find(x => x[0] === v) || [, ""])[1];
 const BONUS = [
   { k: "I1", lab: "Hirondelles ou martinets nichent chaque année sur les bâtiments", g: 0 },
   { k: "I2", lab: "Des chauves-souris ont déjà été trouvées dans les bâtiments", g: 2 },
@@ -328,8 +389,8 @@ const RECO = ["Pas d'enjeu pressenti à ce stade.", "Avis d'un écologue conseil
 
 const today = new Date();
 const fresh = () => ({
-  view: "releve",
-  site: "",
+  view: "releve", mode: null, t0: new Date().toISOString(),
+  site: "", id: {}, geo: null, loc: {}, locNote: {}, eee: {}, eeeAb: {}, unseen: {}, works: {}, noteFree: "",
   date: today.toISOString().slice(0, 10),
   proj: { P1: null, P2: null },
   el: {}, fol: {}, ani: {}, bonus: {}, bonusOpen: false, projOpen: false, tour: null, errs: {}
@@ -337,6 +398,8 @@ const fresh = () => ({
 let S = fresh();
 try { const raw = localStorage.getItem("otb-proto-2"); if (raw) S = Object.assign(fresh(), JSON.parse(raw), { errs: {} }); } catch (e) {}
 if (/^Exemple\s*:/.test(S.site || "")) S.site = "";
+if (S.mode === undefined || (S.mode === null && (Object.keys(S.el).length || S.tour))) S.mode = "simple";
+const appro = () => S.mode === "appro";
 function save() { try { localStorage.setItem("otb-proto-2", JSON.stringify(S)); } catch (e) {} }
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -349,13 +412,71 @@ function seg(name, val, opts) {
     `<button type="button" data-seg="${name}" data-v="${v}" aria-pressed="${val === v}">${l}</button>`).join("") + "</div>";
 }
 
+function renderStart() {
+  $("#app").innerHTML = `<header class="top"><div class="eyebrow"><span>Outil terrain biodiversité</span></div>
+    <h1>Quel relevé faites-vous ?</h1></header>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="simple"><b>Simple</b><span>Rapide, en marge d'une autre visite.</span>
+        <ul><li>Identification et position du site</li><li>Milieux, bâti et animaux vus</li><li>Plantes exotiques envahissantes, avec photos</li><li>Notes pour l'écologue</li></ul></button>
+      <button type="button" class="mode" data-mode="appro"><b>Approfondi</b><span>Version de travail, contenu en cours de définition.</span>
+        <ul><li>Tout le relevé simple</li><li>Où se trouve chaque élément sur le site</li><li>Contexte : surface, usage, travaux récents, météo</li></ul></button>
+    </div>
+    <p class="foot">Vous pourrez changer de mode en cours de relevé sans perdre vos réponses.</p>`;
+  $("#bar").style.display = "none";
+  document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { S.mode = b.dataset.mode; save(); render(); window.scrollTo(0, 0); }));
+}
+
+function idCardHtml() {
+  const g = S.geo, I = S.id;
+  const gs = S.geoBusy ? '<span class="gs">Recherche de la position…</span>'
+    : g ? `<span class="gs">Position : <b>${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}</b> (précision ${Math.round(g.acc)} m)${g.adr ? `<br>Adresse la plus proche : <b>${esc(g.adr)}</b>` : ""}${g.parcel ? `<br>Parcelle cadastrale : <b>${esc(g.parcel)}</b>` : ""}</span>`
+    : '<span class="gs">Placez-vous si possible au centre du site. La position n\'est demandée que si vous touchez ce bouton ; la commune est retrouvée grâce au service de géocodage de l\'IGN.</span>';
+  const f = (k, l, ph) => `<label>${l}<input class="inp" data-idf="${k}" value="${esc(I[k] || "")}" placeholder="${esc(ph)}" autocomplete="off"></label>`;
+  let h = `<div class="idcard">
+    <input class="site" id="site" value="${esc(S.site)}" placeholder="Nom du site (ex. : Cicé-Blossac)" aria-label="Nom du site" autocomplete="off">
+    <div class="geo"><button type="button" id="geoBtn">${g ? "Mettre à jour la position" : "Localiser le site"}</button>${gs}${S.geoErr ? `<span class="gerr">${esc(S.geoErr)}</span>` : ""}</div>
+    <div class="two">${f("commune", "Commune", "ex. : Bruz (35)")}${f("obs", "Observateur", "Prénom Nom")}</div>`;
+  if (appro()) h += `<div class="two">${f("ref", "Référence du dossier", "facultatif")}${f("adresse", "Adresse ou parcelle", "si connue")}</div>
+    <div><label>Surface approximative</label><div class="chips sm">${SURF.map(([v, l]) => `<button type="button" class="chip" data-one="surf" data-v="${v}" aria-pressed="${I.surf === v}">${l}</button>`).join("")}</div></div>
+    <div><label>Usage actuel</label><div class="chips sm">${USES.map(([v, l]) => `<button type="button" class="chip" data-one="usage" data-v="${v}" aria-pressed="${I.usage === v}">${l}</button>`).join("")}</div></div>
+    <div><label>Météo pendant la visite</label><div class="chips sm">${METEO.map(([v, l]) => `<button type="button" class="chip" data-one="meteo" data-v="${v}" aria-pressed="${I.meteo === v}">${l}</button>`).join("")}</div></div>`;
+  return h + `</div>`;
+}
+
+function locHtml(k) {
+  const L = S.loc[k] || {};
+  return `<div class="locbox"><p>Où sur le site ?</p><div class="chips sm">${LOCS.map(([v, l]) => `<button type="button" class="chip" data-loc="${k}" data-v="${v}" aria-pressed="${!!L[v]}">${l}</button>`).join("")}</div>
+    <input class="inp" data-locnote="${k}" value="${esc(S.locNote[k] || "")}" placeholder="Précision facultative (ex. : le long de l'entrée)" autocomplete="off"></div>`;
+}
+
+function eeeHtml() {
+  let h = `<section><div class="sec-head"><h2>Plantes exotiques envahissantes</h2><small>appui long : photos</small></div><div class="grid">`;
+  for (const x of EEE) {
+    const st = S.eee[x.k] || 0, ph = PHOTOS[x.k] && PHOTOS[x.k][0];
+    h += `<div class="tile ${st === 1 ? "vu" : st === 2 ? "ns" : ""}" role="button" tabindex="0" data-eee="${x.k}" aria-pressed="${st === 1}" aria-label="${esc(x.lab)}">
+      <span class="badge" aria-hidden="true">${st === 2 ? "?" : "✓"}</span><span class="ph" style="background-image:url('photos/${ph ? ph.f : ""}')"></span><span class="lab">${x.lab}</span><span class="sci">${x.sci}</span>
+      <button type="button" class="unsure" data-eeens="${x.k}" aria-label="Pas sûr : ${esc(x.lab)}" aria-pressed="${st === 2}">?</button></div>`;
+    if (st === 1) h += `<div class="follow"><p>Quelle quantité ?</p>${seg("AB:" + x.k, S.eeeAb[x.k] || null, EEE_AB)}${x.risk ? `<span class="warnline">${x.risk}</span>` : ""}</div>` + (appro() ? locHtml(x.k) : "");
+  }
+  return h + `</div></section>`;
+}
+
+function notesHtml() {
+  const ch = (L, key) => `<div class="chips sm">${L.map(([v, l]) => `<button type="button" class="chip" data-multi="${key}" data-v="${v}" aria-pressed="${!!S[key][v]}">${l}</button>`).join("")}</div>`;
+  return `<div class="notes"><p>Notes pour l'écologue</p>
+    <div><small>Ce qui n'a pas pu être vu</small>${ch(UNSEEN, "unseen")}</div>
+    ${appro() ? `<div><small>Travaux ou perturbations récentes visibles</small>${ch(WORKS, "works")}</div>` : ""}
+    <div><small>Autre chose à signaler</small><textarea class="note" id="noteFree" rows="3" placeholder="Ex. : chants d'oiseaux entendus près du bois au nord ; bassin à sec depuis l'été selon le gardien ; dépôt de terres récent au sud.">${esc(S.noteFree || "")}</textarea></div></div>`;
+}
+
 function renderReleve() {
   const dateTxt = new Date(S.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   let h = `<header class="top">
     <div class="eyebrow"><span>Relevé biodiversité · ${esc(dateTxt)}</span>${coldSeason() ? '<span class="tag">Saison froide : peu d\'animaux visibles</span>' : ""}</div>
     <h1>Qu'avez-vous vu sur le site ?</h1>
-    <input class="site" id="site" value="${esc(S.site)}" placeholder="Nom du site (ex. : domaine de Cicé-Blossac)" aria-label="Nom du site" autocomplete="off">
+    <div class="modeline"><span>Relevé <b>${appro() ? "approfondi" : "simple"}</b></span><button type="button" id="modeBtn">Passer en ${appro() ? "simple" : "approfondi"}</button></div>
   </header>
+  ${idCardHtml()}
   <div class="hint"><span>Touchez ce que vous voyez. <b>Appui long</b> sur une tuile : voir un exemple. <b>?</b> si vous n'êtes pas sûr.</span></div>
 `;
   for (const sec of SECTIONS) {
@@ -372,9 +493,11 @@ function renderReleve() {
             <button type="button" class="ex" data-ex="${fk}">Voir un exemple</button>${S.errs[fk] ? '<p class="errmsg">Répondez à cette question pour terminer.</p>' : ""}</div>`;
         }
       }
+      if (appro() && st === 1) h += locHtml(k);
     }
     h += "</div></section>";
   }
+  h += eeeHtml();
   h += `<section><div class="sec-head"><h2>Animaux vus</h2><small>si vous en croisez</small></div><div class="chips">` +
     ANIMALS.map(a => `<button type="button" class="chip" data-ani="${a.k}" aria-pressed="${!!S.ani[a.k]}">${a.lab}</button>`).join("") + `</div></section>`;
   const np = [S.proj.P1, S.proj.P2].filter(Boolean).length;
@@ -389,14 +512,14 @@ function renderReleve() {
     h += `<div class="inner"><p>Cochez seulement ce que votre interlocuteur confirme avoir constaté lui-même.</p>` +
       BONUS.map(b => `<button type="button" class="check" data-bonus="${b.k}" aria-pressed="${!!S.bonus[b.k]}"><span class="box" aria-hidden="true"></span><span>${b.lab}</span></button>`).join("") + "</div>";
   }
-  h += `</div>
+  h += `</div>${notesHtml()}
   <div class="closing ${S.errs.tour ? "err" : ""}" id="closing"><p>Avez-vous fait le tour des espaces extérieurs ?</p>
     <small>Ce qui n'est pas coché sera considéré comme absent si vous avez fait le tour complet.</small>
     ${seg("tour", S.tour, [["oui","Oui"],["partie","En partie"],["non","Non"]])}
     ${S.errs.tour ? '<p class="errmsg">Répondez à cette question pour terminer.</p>' : ""}</div>`;
   $("#app").innerHTML = h;
-  const vu = Object.values(S.el).filter(v => v === 1).length + Object.values(S.ani).filter(Boolean).length;
-  const ns = Object.values(S.el).filter(v => v === 2).length;
+  const vu = Object.values(S.el).filter(v => v === 1).length + Object.values(S.ani).filter(Boolean).length + Object.values(S.eee).filter(v => v === 1).length;
+  const ns = Object.values(S.el).filter(v => v === 2).length + Object.values(S.eee).filter(v => v === 2).length;
   $("#bar").innerHTML = `<div class="bar-in"><div class="count"><b>${vu}</b> élément${vu > 1 ? "s" : ""} vu${vu > 1 ? "s" : ""}${ns ? ` · <b>${ns}</b> pas sûr` : ""}</div><button type="button" class="primary" id="finish">Terminer</button></div>`;
   $("#bar").style.display = "";
   bindReleve();
@@ -423,6 +546,25 @@ function bindPress(el, onTap, onLong) {
 
 function bindReleve() {
   $("#site").addEventListener("input", e => { S.site = e.target.value; save(); });
+  document.querySelectorAll("[data-idf]").forEach(i => i.addEventListener("input", () => { S.id[i.dataset.idf] = i.value; save(); }));
+  document.querySelectorAll("[data-locnote]").forEach(i => i.addEventListener("input", () => { S.locNote[i.dataset.locnote] = i.value; save(); }));
+  const nf = $("#noteFree"); if (nf) nf.addEventListener("input", () => { S.noteFree = nf.value; save(); });
+  $("#modeBtn").addEventListener("click", () => { S.mode = appro() ? "simple" : "appro"; save(); rerender(); });
+  $("#geoBtn").addEventListener("click", locate);
+  document.querySelectorAll("[data-one]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.one; S.id[k] = S.id[k] === b.dataset.v ? null : b.dataset.v; save(); rerender(); }));
+  document.querySelectorAll("[data-loc]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.loc, v = b.dataset.v, L = S.loc[k] = S.loc[k] || {};
+    L[v] = !L[v]; if (v === "P" && L.P) for (const x in L) if (x !== "P") L[x] = false; if (v !== "P" && L[v]) L.P = false;
+    save(); rerender();
+  }));
+  document.querySelectorAll("[data-multi]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.multi, v = b.dataset.v; S[k][v] = !S[k][v]; save(); rerender(); }));
+  document.querySelectorAll("[data-eee]").forEach(el => {
+    const k = el.dataset.eee;
+    bindPress(el, () => { S.eee[k] = S.eee[k] === 1 ? 0 : 1; save(); rerender(); }, () => openSheet(k));
+  });
+  document.querySelectorAll("[data-eeens]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation(); const k = b.dataset.eeens; S.eee[k] = S.eee[k] === 2 ? 0 : 2; save(); rerender();
+  }));
   document.querySelectorAll("[data-tile]").forEach(el => {
     const k = el.dataset.tile;
     bindPress(el, () => { S.el[k] = S.el[k] === 1 ? 0 : 1; save(); rerender(); }, () => openSheet(k));
@@ -433,6 +575,7 @@ function bindReleve() {
   document.querySelectorAll("[data-seg]").forEach(b => b.addEventListener("click", () => {
     const n = b.dataset.seg, v = b.dataset.v;
     if (n.startsWith("F:")) { const k = n.slice(2); S.fol[k] = S.fol[k] === v ? null : v; delete S.errs[k]; }
+    else if (n.startsWith("AB:")) { const k = n.slice(3); S.eeeAb[k] = S.eeeAb[k] === v ? null : v; }
     else if (n === "tour") { S.tour = v; delete S.errs.tour; }
     else S.proj[n] = S.proj[n] === v ? null : v;
     save(); rerender();
@@ -448,15 +591,37 @@ function bindReleve() {
   $("#finish").addEventListener("click", finish);
 }
 
+function locate() {
+  if (!navigator.geolocation) { S.geoErr = "La géolocalisation n'est pas disponible sur cet appareil : saisissez la commune."; rerender(); return; }
+  S.geoBusy = true; delete S.geoErr; rerender();
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const { latitude: lat, longitude: lon, accuracy: acc } = pos.coords;
+    S.geo = { lat, lon, acc, t: new Date().toISOString() }; delete S.geoBusy; save(); rerender();
+    try {
+      const u = `https://data.geopf.fr/geocodage/reverse?lon=${lon}&lat=${lat}&limit=1`;
+      const [a, c] = await Promise.all([fetch(u).then(r => r.json()), fetch(u + "&index=parcel").then(r => r.json())]);
+      const pa = a.features && a.features[0] && a.features[0].properties, pc = c.features && c.features[0] && c.features[0].properties;
+      if (pa) { S.geo.adr = pa.label; S.geo.city = pa.city; S.geo.dep = (pa.context || "").split(",")[0]; if (!S.id.commune) S.id.commune = `${pa.city} (${S.geo.dep})`; }
+      if (pc) S.geo.parcel = `${pc.city} – section ${pc.section.replace(/^0+/, "")} n° ${String(+pc.number)}`;
+      if (pc && !S.id.commune) S.id.commune = `${pc.city} (${pc.departmentcode})`;
+      save(); rerender();
+    } catch (e) { /* hors réseau : les coordonnées suffisent */ }
+  }, err => {
+    delete S.geoBusy;
+    S.geoErr = err.code === 1 ? "Autorisation refusée : saisissez la commune à la main, ou autorisez la position dans les réglages du navigateur." : "Position introuvable : réessayez à l'extérieur, ou saisissez la commune.";
+    rerender();
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+}
+
 function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
 
 function openSheet(k) {
-  const a = ANIMALS.find(x => x.k === k);
-  const isTile = !!EL[k], isFol = !!FOLLOW[k];
+  const a = ANIMALS.find(x => x.k === k) || EEE.find(x => x.k === k);
+  const isTile = !!EL[k], isFol = !!FOLLOW[k], isX = !!EEE.find(x => x.k === k);
   const title = isTile ? EL[k].lab : isFol ? FOLLOW[k].q : a.lab;
-  const desc = isTile ? EL[k].d : isFol ? FOLLOW[k].d : a.d;
+  const desc = isTile ? EL[k].d : isFol ? FOLLOW[k].d : a.d + (isX && a.risk ? " " + a.risk : "");
   const pic = PHOTOS[k] && PHOTOS[k].length ? gallery(k) : SVG[k] ? `<div class="pic">${svg(k, true)}</div>` : "";
-  const acts = isTile
+  const acts = isTile || isX
     ? `<div class="acts"><button type="button" class="primary" data-sa="vu">Je l'ai vu</button><button type="button" class="ghost" data-sa="ns">Pas sûr</button><button type="button" class="ghost" data-sa="x">Fermer</button></div>`
     : `<div class="acts one"><button type="button" class="ghost" data-sa="x">Fermer</button></div>`;
   $("#layer").innerHTML = `<div class="sheet-wrap" id="sw"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grabzone" aria-hidden="true"><span class="grab"></span></div>${pic}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${acts}</div></div>`;
@@ -468,8 +633,9 @@ function openSheet(k) {
   const tr = $("#sw .track"), dots = document.querySelectorAll("#sw .dots i");
   if (tr && dots.length) tr.addEventListener("scroll", () => { const i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); dots.forEach((dd, j) => dd.classList.toggle("on", i === j)); }, { passive: true });
   document.querySelectorAll("[data-sa]").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.sa === "vu") S.el[k] = 1;
-    if (b.dataset.sa === "ns") S.el[k] = 2;
+    const T = isX ? S.eee : S.el;
+    if (b.dataset.sa === "vu") T[k] = 1;
+    if (b.dataset.sa === "ns") T[k] = 2;
     save(); close(); if (b.dataset.sa !== "x") rerender();
   }));
   const f = $("#layer button"); if (f) f.focus();
@@ -582,18 +748,92 @@ function compute() {
   for (const [k, l, g] of ELEMS) {
     if ((k === "V2" || k === "S1") && yes(k + "b")) continue;
     const v = val(k);
-    if (v === 1) elems.push({ l, g, v: false });
-    else if ((EL[k] && S.el[k] === 2) || (FOLLOW[k] && S.el[FOLLOW[k].parent] === 1 && S.fol[k] === "nsp")) elems.push({ l, g, v: true });
+    const lk = FOLLOW[k] ? FOLLOW[k].parent : k;
+    if (v === 1) elems.push({ k: lk, l, g, v: false });
+    else if ((EL[k] && S.el[k] === 2) || (FOLLOW[k] && S.el[FOLLOW[k].parent] === 1 && S.fol[k] === "nsp")) elems.push({ k: lk, l, g, v: true });
   }
   if (S.bonus.I6) elems.push({ l: "Partie du site inondée chaque hiver", g: "zone humide possible, signalée par un occupant", v: false });
   return { groups, zh, zhw, global, indWhy, alerts, elems, fiab: ["bonne", "moyenne", "faible"][fi], nsp };
+}
+
+function locTxt(k) {
+  const L = S.loc[k] || {}, z = LOCS.filter(([v]) => L[v]).map(([, l]) => l.toLowerCase()), n = (S.locNote[k] || "").trim();
+  return z.length || n ? "Où : " + [z.join(", "), n].filter(Boolean).join(" · ") : "";
+}
+const fmtDate = () => {
+  const d = new Date(S.date), t = S.t0 ? new Date(S.t0) : null;
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + (t && !isNaN(t) && t.toISOString().slice(0, 10) === S.date ? ", " + t.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "");
+};
+const mapLinks = g => g ? {
+  gp: `https://www.geoportail.gouv.fr/carte?c=${g.lon.toFixed(6)},${g.lat.toFixed(6)}&z=17&l0=ORTHOIMAGERY.ORTHOPHOTOS::GEOPORTAIL:OGC:WMTS(1)&permalink=yes`,
+  rlt: `https://remonterletemps.ign.fr/comparer/basic?x=${g.lon.toFixed(6)}&y=${g.lat.toFixed(6)}&z=17&layer1=ORTHOIMAGERY.ORTHOPHOTOS&layer2=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&mode=doubleMap`,
+  gm: `https://www.google.com/maps/search/?api=1&query=${g.lat.toFixed(6)},${g.lon.toFixed(6)}`
+} : null;
+
+function idResHtml() {
+  const I = S.id, g = S.geo, L = mapLinks(g), rows = [];
+  const r = (k, v) => v && rows.push(`<dt>${k}</dt><dd>${v}</dd>`);
+  r("Site", esc(S.site || "Non renseigné"));
+  r("Commune", esc(I.commune || (g && g.city) || ""));
+  if (g) r("Position", `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} (± ${Math.round(g.acc)} m) · <span class="links"><a href="${L.gp}" target="_blank" rel="noopener">Géoportail</a> · <a href="${L.gm}" target="_blank" rel="noopener">Google Maps</a></span>`);
+  r("Parcelle", esc((g && g.parcel) || ""));
+  r("Adresse", esc(I.adresse || (g && g.adr) || ""));
+  r("Date", esc(fmtDate()));
+  r("Observateur", esc(I.obs || ""));
+  r("Relevé", S.mode === "appro" ? "approfondi" : "simple");
+  r("Dossier", esc(I.ref || ""));
+  r("Surface", lab(SURF, I.surf)); r("Usage", lab(USES, I.usage)); r("Météo", lab(METEO, I.meteo));
+  r("Tour du site", { oui: "complet", partie: "en partie", non: "non fait" }[S.tour] || "");
+  return `<dl class="idres">${rows.join("")}</dl>`;
+}
+
+function eeeResHtml() {
+  const L = EEE.filter(x => S.eee[x.k]);
+  if (!L.length) return S.tour ? `<section><div class="sec-head"><h2>Plantes exotiques envahissantes</h2></div><p class="foot">Aucune espèce relevée parmi les ${EEE.length} recherchées.</p></section>` : "";
+  return `<section><div class="sec-head"><h2>Plantes exotiques envahissantes</h2><small>sans effet sur la sensibilité</small></div><div class="rows">` + L.map(x => {
+    const ab = lab(EEE_AB, S.eeeAb[x.k]), lt = locTxt(x.k);
+    return `<div class="row"><div class="nm"><b>${x.lab}</b><span><i>${x.sci}</i>${ab ? " · " + ab : ""}</span>${lt ? `<span class="loc">${esc(lt)}</span>` : ""}<span>${x.cons}${x.reg ? " " + x.reg + "." : ""}</span>${x.risk ? `<span class="warnline">${x.risk}</span>` : ""}</div><span class="pill lv-${S.eee[x.k] === 1 ? 1 : 3}">${S.eee[x.k] === 1 ? "Vue" : "À vérifier"}</span></div>`;
+  }).join("") + `</div></section>`;
+}
+
+function uncertainList() {
+  const out = [];
+  for (const k of Object.keys(EL)) {
+    if (S.el[k] === 2) out.push(EL[k].lab);
+    for (const [fk, f] of Object.entries(FOLLOW)) if (f.parent === k && S.el[k] === 1 && S.fol[fk] === "nsp") out.push(`${EL[k].lab} : ${f.q.replace(/\s*\?$/, "").toLowerCase()}`);
+  }
+  for (const x of EEE) if (S.eee[x.k] === 2) out.push(x.lab);
+  return out;
+}
+
+function checksHtml() {
+  const U = uncertainList(), N = UNSEEN.filter(([v]) => S.unseen[v]).map(([, l]) => l), W = WORKS.filter(([v]) => S.works[v]).map(([, l]) => l), note = (S.noteFree || "").trim();
+  let h = "";
+  if (U.length || N.length || S.tour !== "oui") h += `<section><div class="sec-head"><h2>Points non vérifiés</h2><small>à contrôler en priorité</small></div><ul class="alerts">` +
+    (S.tour !== "oui" ? `<li>Tour des espaces extérieurs ${S.tour === "partie" ? "fait en partie" : "non fait"}${N.length ? " : " + N.join(", ").toLowerCase() : ""}.</li>` : N.length ? `<li>Non vu : ${N.join(", ").toLowerCase()}.</li>` : "") +
+    U.map(u => `<li>Réponse « pas sûr » : ${esc(u)}.</li>`).join("") + `</ul></section>`;
+  if (W.length || note) h += `<section><div class="sec-head"><h2>Notes de terrain</h2></div><ul class="alerts">` +
+    (W.length ? `<li>Travaux ou perturbations récentes : ${W.join(", ").toLowerCase()}.</li>` : "") + (note ? `<li>${esc(note).replace(/\n/g, "<br>")}</li>` : "") + `</ul></section>`;
+  return h;
+}
+
+function bureauHtml(R) {
+  const L = mapLinks(S.geo), a = (u, t) => L ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : t;
+  const items = [
+    `Comparer les photographies aériennes actuelles et anciennes (${a(L && L.rlt, "Remonter le temps, IGN")}) pour dater les milieux non remaniés et repérer remblais ou dépôts.`,
+    `Consulter les zonages du patrimoine naturel (ZNIEFF, Natura 2000, arrêtés de protection de biotope) et les continuités écologiques autour du site, par exemple sur ${a(L && L.gp, "Géoportail")}.`,
+    `Rechercher les données naturalistes connues sur la commune (INPN, ${'<a href="https://openobs.mnhn.fr" target="_blank" rel="noopener">OpenObs</a>'}, atlas et bases régionales).`,
+    R.zh || S.el.A2 === 1 || S.el.E1 ? "Croiser avec les cartes de prélocalisation des zones humides (DREAL, SAGE) avant de prévoir des sondages pédologiques." : "Vérifier l'absence de zone humide prélocalisée (DREAL, SAGE) malgré l'absence d'indice relevé.",
+    "Récupérer l'étude historique de la due diligence et les éventuelles études environnementales antérieures."
+  ];
+  return `<section class="print-only bureau"><div class="sec-head"><h2>À vérifier au bureau</h2></div><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`;
 }
 
 function elemsHtml(R) {
   const items = R.elems;
   if (!items.length) return `<section><div class="sec-head"><h2>Éléments à préserver</h2></div><p class="foot">Aucun élément sensible relevé.</p></section>`;
   return `<section><div class="sec-head"><h2>Éléments à préserver</h2><small>pour la conception</small></div><div class="rows">` +
-    items.map(e => `<div class="row"><div class="nm"><b>${e.l}</b><span>${e.g}</span></div>${e.v ? '<span class="pill lv-1">À vérifier</span>' : ""}</div>`).join("") + `</div></section>`;
+    items.map(e => `<div class="row"><div class="nm"><b>${e.l}</b><span>${e.g}</span>${locTxt(e.k) ? `<span class="loc">${esc(locTxt(e.k))}</span>` : ""}</div>${e.v ? '<span class="pill lv-1">À vérifier</span>' : ""}</div>`).join("") + `</div></section>`;
 }
 
 function renderRes() {
@@ -604,17 +844,19 @@ function renderRes() {
   if (R.global === 3) R.indWhy.forEach(w => why.push(`<li>${w.charAt(0).toUpperCase() + w.slice(1)}</li>`));
   if (R.zh === R.global && R.zh > 0) why.unshift(`<li><b>Zones humides</b> : ${R.zhw.join(", ")}</li>`);
   const dateTxt = new Date(S.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-  let h = `<header class="top"><div class="eyebrow"><span>${esc(S.site || "Site non renseigné")} · ${esc(dateTxt)}</span></div></header>
+  let h = `<header class="top"><div class="eyebrow"><span>${esc(S.site || "Site non renseigné")} · ${esc(dateTxt)}</span></div><h1 class="print-only">Compte rendu de repérage biodiversité</h1></header>
+  ${idResHtml()}
   <div class="verdict lv-${R.global}"><span class="k">Sensibilité biodiversité du site</span><h1>${G.t}</h1><p>${G.c}</p>${why.length ? `<ul class="why">${why.join("")}</ul>` : ""}</div>
   ${elemsHtml(R)}
   <section><div class="sec-head"><h2>Par groupe</h2><small>sensibilité</small></div><div class="rows">` +
     order.map(g => `<div class="row"><div class="nm"><b>${g.n}</b><span>${g.reason}${g.vig ? " · inventaire : " + g.per : ""}</span></div><span class="pill lv-${g.ind ? 3 : g.vig}">${g.ind ? "À confirmer" : LV[g.vig]}</span></div>`).join("") +
     `</div></section>
   <section><div class="sec-head"><h2>Zones humides</h2></div><div class="rows"><div class="row"><div class="nm"><b>${R.zh === 2 ? "Indices relevés" : R.zh === 1 ? "À vérifier" : "Aucun indice"}</b><span>${R.zhw.length ? R.zhw.join(", ") : "Ni eau stagnante ni plantes de bord d'eau relevées."}${R.zh === 2 ? " · secteur à éviter ; au-delà de 0,1 ha touché, dossier loi sur l'eau (rubrique 3.3.1.0)." : ""}</span></div><span class="pill lv-${R.zh}">${LV[R.zh]}</span></div></div></section>`;
+  h += eeeResHtml() + checksHtml();
   if (R.alerts.length) h += `<section><div class="sec-head"><h2>Points d'attention</h2></div><ul class="alerts">${R.alerts.map(a => `<li>${a}</li>`).join("")}</ul></section>`;
   h += `<p class="foot">Fiabilité du relevé : <b>${R.fiab}</b>${R.nsp ? ` (${R.nsp} réponse${R.nsp > 1 ? "s" : ""} « pas sûr »)` : ""}. Repérage très préliminaire, établi par un non-spécialiste en une visite ; il ne remplace pas un diagnostic écologique.</p>
   <div class="actions"><button type="button" class="ghost" id="edit">Modifier le relevé</button><button type="button" class="primary" id="pdf">Exporter en PDF</button><button type="button" class="ghost" id="copy">Copier la synthèse</button><button type="button" class="ghost" id="reset">Nouveau relevé</button></div>`;
-  h += annexeHtml(dateTxt);
+  h += bureauHtml(R) + annexeHtml(dateTxt);
   $("#app").innerHTML = h;
   $("#bar").style.display = "none";
   $("#pdf").addEventListener("click", () => {
@@ -626,15 +868,18 @@ function renderRes() {
   });
   $("#edit").addEventListener("click", () => { S.view = "releve"; save(); render(); window.scrollTo(0, 0); });
   $("#copy").addEventListener("click", async () => {
-    const txt = [`${G.t}`, `${S.site || "Site non renseigné"} (${dateTxt})`, G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
+    const g = S.geo, X = EEE.filter(x => S.eee[x.k]);
+    const txt = [`${G.t}`, `${S.site || "Site non renseigné"}${S.id.commune ? ", " + S.id.commune : ""} (${fmtDate()})`, ...(g ? [`Position : ${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} (± ${Math.round(g.acc)} m)${g.parcel ? " · parcelle " + g.parcel : ""}`] : []), ...(S.id.obs ? ["Observateur : " + S.id.obs] : []), G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
       ...(R.global === 3 ? ["Motif : " + R.indWhy.join(" ; "), ""] : []), ...order.map(g => `- ${g.n} : ${g.ind ? "À confirmer" : LV[g.vig]} (${g.reason})`), `- Zones humides : ${LV[R.zh]}${R.zhw.length ? " (" + R.zhw.join(", ") + ")" : ""}`,
-      ...(R.alerts.length ? ["", "Points d'attention :", ...R.alerts.map(a => "- " + a)] : []), "", `Fiabilité : ${R.fiab}`].join("\n");
+      ...(X.length ? ["", "Plantes exotiques envahissantes :", ...X.map(x => `- ${x.lab}${S.eee[x.k] === 2 ? " (à vérifier)" : ""}${S.eeeAb[x.k] ? " : " + lab(EEE_AB, S.eeeAb[x.k]).toLowerCase() : ""}${locTxt(x.k) ? " ; " + locTxt(x.k).toLowerCase() : ""}`)] : []),
+      ...(R.alerts.length ? ["", "Points d'attention :", ...R.alerts.map(a => "- " + a)] : []),
+      ...((S.noteFree || "").trim() ? ["", "Notes : " + S.noteFree.trim()] : []), "", `Fiabilité : ${R.fiab}`].join("\n");
     try { await navigator.clipboard.writeText(txt); toast("Synthèse copiée"); } catch (e) { toast("Copie impossible depuis ce navigateur"); }
   });
   const rb = $("#reset"); let armed = false;
   rb.addEventListener("click", () => {
     if (!armed) { armed = true; rb.textContent = "Confirmer l'effacement"; rb.style.borderColor = "var(--high)"; rb.style.color = "var(--high)"; setTimeout(() => { if (armed) { armed = false; rb.textContent = "Nouveau relevé"; rb.style.cssText = ""; } }, 3500); return; }
-    S = fresh(); S.site = ""; save(); render(); window.scrollTo(0, 0);
+    const obs = S.id && S.id.obs; S = fresh(); if (obs) S.id.obs = obs; save(); render(); window.scrollTo(0, 0);
   });
 }
 
@@ -643,7 +888,7 @@ function annexeHtml(dateTxt) {
   const rows = [];
   const st = v => v === 1 ? "Vu" : v === 2 ? "Pas sûr" : (S.tour === "oui" ? "Non vu" : "Non coché");
   for (const k of Object.keys(EL)) {
-    rows.push([EL[k].lab, st(S.el[k])]);
+    rows.push([EL[k].lab + (S.el[k] === 1 && locTxt(k) ? " (" + locTxt(k).toLowerCase() + ")" : ""), st(S.el[k])]);
     for (const [fk, f] of Object.entries(FOLLOW)) if (f.parent === k && S.el[k] === 1) {
       const a = S.fol[fk];
       const txt = !a ? "Sans réponse" : a === "nsp" ? "Pas sûr" : f.ext ? f.ext[a === "oui" ? 1 : 0] : a === "oui" ? "Oui" : "Non";
@@ -658,12 +903,13 @@ function annexeHtml(dateTxt) {
     <table>${tr(["Site", S.site || "Non renseigné"])}${tr(["Date de visite", dateTxt])}${tr(["Tour complet des espaces extérieurs", tour])}</table>
     <h2 style="margin-top:12px">Milieux et bâti</h2><table>${rows.map(tr).join("")}</table>
     <h2 style="margin-top:12px">Animaux observés</h2><table>${tr([ani.length ? ani.join(", ") : "Aucun", ""])}</table>
+    ${true ? `<h2 style="margin-top:12px">Plantes exotiques envahissantes</h2><table>${EEE.filter(x => S.eee[x.k]).map(x => tr([x.lab, S.eee[x.k] === 1 ? (lab(EEE_AB, S.eeeAb[x.k]) || "Vue") : "Pas sûr"])).join("")}${tr(["Recherchées sans être cochées : " + (EEE.filter(x => !S.eee[x.k]).map(x => x.lab.toLowerCase()).join(", ") || "aucune"), ""])}</table>` : ""}
     ${bon.length ? `<h2 style="margin-top:12px">Faits signalés par un occupant</h2><table>${bon.map(b => tr([b, "Oui"])).join("")}</table>` : ""}
     <p class="src">Outil terrain biodiversité (prototype) · https://anthalk.github.io/outil-terrain-biodiversite/</p></section>`;
 }
 
 function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
-function render() { S.view === "res" ? renderRes() : renderReleve(); }
+function render() { !S.mode ? renderStart() : S.view === "res" ? renderRes() : renderReleve(); }
 
 window.claude?.hot?.snapshot?.(() => S);
 const start = data => { if (data && data.view) S = Object.assign(fresh(), data); render(); };
