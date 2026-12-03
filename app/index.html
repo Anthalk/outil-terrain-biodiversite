@@ -165,6 +165,22 @@ section { display: flex; flex-direction: column; gap: 10px; }
 .fl { fill: var(--il-leaf); } .fl2 { fill: var(--il-leaf2); } .fg { fill: var(--il-grass); } .ff { fill: var(--il-field); }
 .fw { fill: var(--il-water); } .fb { fill: var(--il-bark); } .fb2 { fill: var(--il-bark2); } .fwall { fill: var(--il-wall); }
 .fr { fill: var(--il-roof); } .fd { fill: var(--il-dark); } .fs { fill: var(--il-stone); } .fm { fill: var(--il-mud); }
+.print-only { display: none; }
+.annexe h2 { font-size: 15px; margin: 0 0 6px; }
+.annexe table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.annexe td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+.annexe td:last-child { white-space: nowrap; font-weight: 700; }
+.annexe .src { font-size: 11px; color: var(--muted); margin-top: 8px; }
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  html, body { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .app { max-width: none; padding: 0; gap: 14px; min-height: 0; }
+  #bar, #layer, .toast, .actions { display: none !important; }
+  .print-only { display: block !important; }
+  .verdict, .row, .alerts li, .annexe tr { break-inside: avoid; }
+  .annexe { break-before: page; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -309,7 +325,7 @@ const RECO = ["Pas d'enjeu pressenti à ce stade.", "Avis d'un écologue conseil
 const today = new Date();
 const fresh = () => ({
   view: "releve",
-  site: "Exemple : plateforme logistique, Bonneuil-sur-Marne (94)",
+  site: "Exemple : domaine de Cicé-Blossac",
   date: today.toISOString().slice(0, 10),
   proj: { P1: null, P2: null },
   el: {}, fol: {}, ani: {}, bonus: {}, bonusOpen: false, projOpen: false, tour: null, errs: {}
@@ -577,9 +593,17 @@ function renderRes() {
   <section><div class="sec-head"><h2>Zones humides</h2></div><div class="rows"><div class="row"><div class="nm"><b>${R.zh === 2 ? "Indices relevés" : R.zh === 1 ? "À vérifier" : "Aucun indice"}</b><span>${R.zhw.length ? R.zhw.join(", ") : "Ni eau stagnante ni plantes de bord d'eau relevées."}${R.zh === 2 ? " · secteur à éviter ; au-delà de 0,1 ha touché, dossier loi sur l'eau (rubrique 3.3.1.0)." : ""}</span></div><span class="pill lv-${R.zh}">${LV[R.zh]}</span></div></div></section>`;
   if (R.alerts.length) h += `<section><div class="sec-head"><h2>Points d'attention</h2></div><ul class="alerts">${R.alerts.map(a => `<li>${a}</li>`).join("")}</ul></section>`;
   h += `<p class="foot">Fiabilité du relevé : <b>${R.fiab}</b>${R.nsp ? ` (${R.nsp} réponse${R.nsp > 1 ? "s" : ""} « pas sûr »)` : ""}. Repérage très préliminaire, établi par un non-spécialiste en une visite ; il ne remplace pas un diagnostic écologique.</p>
-  <div class="actions"><button type="button" class="ghost" id="edit">Modifier le relevé</button><button type="button" class="ghost" id="copy">Copier la synthèse</button><button type="button" class="ghost" id="reset">Nouveau relevé</button></div>`;
+  <div class="actions"><button type="button" class="ghost" id="edit">Modifier le relevé</button><button type="button" class="primary" id="pdf">Exporter en PDF</button><button type="button" class="ghost" id="copy">Copier la synthèse</button><button type="button" class="ghost" id="reset">Nouveau relevé</button></div>`;
+  h += annexeHtml(dateTxt);
   $("#app").innerHTML = h;
   $("#bar").style.display = "none";
+  $("#pdf").addEventListener("click", () => {
+    const t0 = document.title;
+    document.title = `Sensibilité biodiversité - ${(S.site || "site").replace(/[\\/:*?"<>|]/g, " ").trim()} - ${S.date}`;
+    const back = () => { document.title = t0; window.removeEventListener("afterprint", back); };
+    window.addEventListener("afterprint", back);
+    setTimeout(() => window.print(), 50);
+  });
   $("#edit").addEventListener("click", () => { S.view = "releve"; save(); render(); window.scrollTo(0, 0); });
   $("#copy").addEventListener("click", async () => {
     const txt = [`${G.t}`, `${S.site} (${dateTxt})`, G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
@@ -592,6 +616,30 @@ function renderRes() {
     if (!armed) { armed = true; rb.textContent = "Confirmer l'effacement"; rb.style.borderColor = "var(--high)"; rb.style.color = "var(--high)"; setTimeout(() => { if (armed) { armed = false; rb.textContent = "Nouveau relevé"; rb.style.cssText = ""; } }, 3500); return; }
     S = fresh(); S.site = ""; save(); render(); window.scrollTo(0, 0);
   });
+}
+
+// Annexe imprimée : relevé saisi, pour garder la trace des réponses dans le PDF
+function annexeHtml(dateTxt) {
+  const rows = [];
+  const st = v => v === 1 ? "Vu" : v === 2 ? "Pas sûr" : (S.tour === "oui" ? "Non vu" : "Non coché");
+  for (const k of Object.keys(EL)) {
+    rows.push([EL[k].lab, st(S.el[k])]);
+    for (const [fk, f] of Object.entries(FOLLOW)) if (f.parent === k && S.el[k] === 1) {
+      const a = S.fol[fk];
+      const txt = !a ? "Sans réponse" : a === "nsp" ? "Pas sûr" : f.ext ? f.ext[a === "oui" ? 1 : 0] : a === "oui" ? "Oui" : "Non";
+      rows.push(["\u2003" + f.q.replace(/\s*\?$/, " ?"), txt]);
+    }
+  }
+  const ani = ANIMALS.filter(a => S.ani[a.k]).map(a => a.lab);
+  const bon = BONUS.filter(b => S.bonus[b.k]).map(b => b.lab);
+  const tour = { oui: "Oui", partie: "En partie", non: "Non" }[S.tour] || "Sans réponse";
+  const tr = r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`;
+  return `<section class="annexe print-only"><h2>Relevé saisi</h2>
+    <table>${tr(["Site", S.site || "Non renseigné"])}${tr(["Date de visite", dateTxt])}${tr(["Tour complet des espaces extérieurs", tour])}</table>
+    <h2 style="margin-top:12px">Milieux et bâti</h2><table>${rows.map(tr).join("")}</table>
+    <h2 style="margin-top:12px">Animaux observés</h2><table>${tr([ani.length ? ani.join(", ") : "Aucun", ""])}</table>
+    ${bon.length ? `<h2 style="margin-top:12px">Faits signalés par un occupant</h2><table>${bon.map(b => tr([b, "Oui"])).join("")}</table>` : ""}
+    <p class="src">Outil terrain biodiversité (prototype) · https://anthalk.github.io/outil-terrain-biodiversite/</p></section>`;
 }
 
 function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
