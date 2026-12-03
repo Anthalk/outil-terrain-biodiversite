@@ -58,7 +58,7 @@ La distinction des contraintes s'appuie sur l'avis du Conseil d'État du 9 déce
 | H1 | Partie du site non construite et non terrassée depuis plus de 20 ans | Nouveau |
 | S2 | Front vertical de sable ou de terre meuble (talus, stock, carrière) | Nouveau |
 | F1 à F8 | Animaux observés pendant la visite (F1 scindé en F1a, nids en boue sous les toits, et F1b, nids dans la végétation) | V2 |
-| F9 | Oiseau qui niche : comportement de nidification observé ; les oiseaux simplement posés ou de passage ne comptent pas | Nouveau |
+| F9 | Oiseaux : comportement de nidification observé ; les oiseaux simplement posés ou de passage ne comptent pas | Nouveau |
 | I1 à I7 | Faits signalés par un occupant | V2 |
 
 H1 se renseigne au bureau, à partir de l'étude historique de la due diligence ou des photographies aériennes anciennes.
