@@ -79,7 +79,7 @@ Les oiseaux sortent rarement en dessous de « Modérée » dès qu'il y a de la 
 | OI8 | S1 et (A2, E1 ou E3) | Modérée | C3 | Gravier ou sable nu près de l'eau, même sur petite surface : contexte typique de nidification du Petit Gravelot |
 | OI9 | E4b | Modérée | C3 | Roselière : passereaux paludicoles (rousserolles, Bruant des roseaux) |
 | OI10 | S2 | Modérée | C2 | Front de sable vertical : colonies possibles d'Hirondelle de rivage |
-| OI13 | F9 | Forte | C2 | Comportement de nidification observé (va-et-vient au nid, transport de matériaux ou de nourriture, hirondelles ou martinets autour du bâti, oiseau qui court et crie sur le sol nu) : nids à localiser avant travaux |
+| OI13 | F9 | Modérée | C1 | Oiseaux vus sur le site, avec ou sans nid identifié : la tuile peut être cochée pour un oiseau commun, d'où un niveau plafonné à modéré ; les nids en boue (OI2) et les arbres à cavités (OI1) gardent le niveau fort |
 
 F1a est illustré par une photo de nid d'hirondelle en boue, reconnaissable toute l'année ; les nids de martinets, rarement visibles, sont couverts par B4. OI8 traite le Petit Gravelot par le contexte plutôt que par la surface : l'espèce s'installe volontiers sur de petites surfaces minérales proches de l'eau.
 

@@ -516,7 +516,9 @@ function compute() {
     const cls = score >= SF ? 2 : score >= SM ? 1 : 0;
     let floor = 0, why = null;
     for (const [gi, a, b, lv, lab] of RULES) if (gi === i && yes(a) && (!b || yes(b)) && lv > floor) { floor = lv; why = lab; }
-    const obs = ANIMALS.some(a => a.g === i && S.ani[a.k]);
+    // La tuile « Oiseaux » (F9) ne vaut pas observation avérée : elle donne au plus « Modérée »
+    if (i === 0 && S.ani.F9 && floor < 1) { floor = 1; why = "oiseaux vus sur le site"; }
+    const obs = ANIMALS.some(a => a.g === i && a.k !== "F9" && S.ani[a.k]);
     const said = BONUS.some(b => b.g === i && S.bonus[b.k]);
     const niv = obs || said ? 3 : Math.max(cls, floor);
     const vig = MAT[g.s][niv];
