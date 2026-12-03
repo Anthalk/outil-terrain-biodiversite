@@ -144,6 +144,7 @@ section { display: flex; flex-direction: column; gap: 10px; }
 .lv-2 { background: var(--high-bg); border-color: var(--high); color: var(--high); }
 .lv-1 { background: var(--mid-bg); border-color: var(--mid); color: var(--mid); }
 .lv-0 { background: var(--low-bg); border-color: var(--low); color: var(--low); }
+.lv-3 { background: #ECEEEA; border-color: #5D6660; color: #3F4743; }
 .verdict p, .verdict ul { color: var(--ink); }
 .why { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
 .rows { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
@@ -305,6 +306,8 @@ const GLOBAL = [
   { t: "Sensibilité faible", c: "Aucun élément sensible marqué n'a été relevé. Ce repérage ne remplace pas un diagnostic écologique, qui peut être exigé si le projet est soumis à évaluation environnementale." },
   { t: "Sensibilité modérée", c: "Des éléments favorables à la faune sont présents. Les préserver dans la conception du projet limite les contraintes ; une visite de pré-diagnostic par un écologue est conseillée pour confirmer." },
   { t: "Sensibilité forte", c: "Des éléments susceptibles d'abriter des espèces protégées ou des zones humides ont été relevés. Les éviter dès la conception du projet est le moyen le plus efficace de limiter les contraintes ; à défaut, un diagnostic écologique sera nécessaire, avec des inventaires répartis sur un cycle annuel." }
+,
+  { t: "Sensibilité indéterminée", c: "Le relevé ne permet pas de conclure à une sensibilité faible : rien de marquant n'a été coché, mais une partie du site ou des éléments déterminants n'ont pas pu être vérifiés. À confirmer en complétant le relevé ou par un écologue." }
 ];
 const ELEMS = [
   ["V3", "Arbres à cavités, fentes ou lierre", "chauves-souris, oiseaux"],
@@ -529,9 +532,12 @@ function compute() {
   const yes = k => val(k) === 1;
   const groups = GROUPS.map((g, i) => {
     let num = 0, den = 0;
-    for (const k in W) { num += W[k][i] * val(k); den += W[k][i]; }
-    const score = den ? num / den : 0;
-    const cls = score >= SF ? 2 : score >= SM ? 1 : 0;
+    let low = 0;
+    for (const k in W) { const v = val(k); num += W[k][i] * v; den += W[k][i]; if (v === 1) low += W[k][i]; }
+    const score = den ? num / den : 0, scoreLow = den ? low / den : 0;
+    const clsOf = x => x >= SF ? 2 : x >= SM ? 1 : 0;
+    // Le niveau ne repose que sur ce qui a été vu ; l'incertitude rend le groupe « à confirmer », jamais plus sensible
+    const cls = clsOf(scoreLow), clsMax = clsOf(score);
     let floor = 0, why = null;
     for (const [gi, a, b, lv, lab] of RULES) if (gi === i && yes(a) && (!b || yes(b)) && lv > floor) { floor = lv; why = lab; }
     // La tuile « Oiseaux » (F9) ne vaut pas observation avérée : elle donne au plus « Modérée »
@@ -540,16 +546,27 @@ function compute() {
     const said = BONUS.some(b => b.g === i && S.bonus[b.k]);
     const niv = obs || said ? 3 : Math.max(cls, floor);
     const vig = MAT[g.s][niv];
+    const ind = vig === 0 && MAT[g.s][Math.max(clsMax, floor)] > 0;
     let reason = obs ? "Observés pendant la visite" : said ? "Signalés par un occupant"
       : why && floor >= cls ? why.charAt(0).toUpperCase() + why.slice(1) + " (élément déterminant)"
-      : cls ? "Plusieurs milieux favorables" : "Peu de milieux favorables";
-    return { n: g.n, per: g.per, vig, reason, score };
+      : cls ? "Plusieurs milieux favorables" : ind ? "Éléments non vérifiés, à confirmer" : "Peu de milieux favorables";
+    return { n: g.n, per: g.per, vig, reason, score, ind };
   });
   let zh = 0; const zhw = [];
   if (yes("E3")) zhw.push("eau stagnante ou boue"); if (yes("E4")) zhw.push("roseaux ou joncs"); if (S.bonus.I6) zhw.push("inondation signalée chaque hiver");
   if (zhw.length) zh = 2;
-  else if (yes("A2") || val("E3") === NSP || val("E4") === NSP) { zh = 1; zhw.push(yes("A2") ? "eau à proximité" : "éléments non vérifiés"); }
-  const global = Math.max(zh, ...groups.map(g => g.vig));
+  else if (yes("A2") || S.el.E3 === 2 || S.el.E4 === 2) { zh = 1; zhw.push(yes("A2") ? "eau à proximité" : "éléments non vérifiés"); }
+  let global = Math.max(zh, ...groups.map(g => g.vig));
+  // Conditions d'un « Faible » : sinon la sensibilité est indéterminée
+  const indWhy = [];
+  if (global === 0) {
+    if (S.tour !== "oui") indWhy.push("tour des espaces extérieurs incomplet");
+    const det = ["V3", "B3", "B4", "E1", "E3", "E4", "B1"].filter(k => (EL[k] ? S.el[k] === 2 : val(k) === NSP && S.el[FOLLOW[k].parent] === 1)).length;
+    if (det > 2) indWhy.push(`${det} éléments déterminants restés incertains`);
+    if (yes("B2") && val("B3") === NSP) indWhy.push("locaux vides non vérifiés");
+    if (!indWhy.length && groups.some(g => g.ind)) indWhy.push("plusieurs éléments restés incertains");
+    if (indWhy.length) global = 3;
+  }
   const alerts = [];
   if (coldSeason()) alerts.push("Visite entre octobre et février : peu d'animaux sont visibles, le résultat repose sur les milieux décrits.");
   if (S.tour !== "oui") alerts.push("Tour des espaces extérieurs incomplet : les éléments non cochés sont comptés comme incertains.");
@@ -569,7 +586,7 @@ function compute() {
     else if ((EL[k] && S.el[k] === 2) || (FOLLOW[k] && S.el[FOLLOW[k].parent] === 1 && S.fol[k] === "nsp")) elems.push({ l, g, v: true });
   }
   if (S.bonus.I6) elems.push({ l: "Partie du site inondée chaque hiver", g: "zone humide possible, signalée par un occupant", v: false });
-  return { groups, zh, zhw, global, alerts, elems, fiab: ["bonne", "moyenne", "faible"][fi], nsp };
+  return { groups, zh, zhw, global, indWhy, alerts, elems, fiab: ["bonne", "moyenne", "faible"][fi], nsp };
 }
 
 function elemsHtml(R) {
@@ -584,13 +601,14 @@ function renderRes() {
   const G = GLOBAL[R.global];
   const order = R.groups.map((g, i) => ({ ...g, i })).sort((a, b) => b.vig - a.vig || b.score - a.score);
   const why = order.filter(g => g.vig === R.global && R.global > 0).slice(0, 4).map(g => `<li><b>${g.n}</b> : ${g.reason.charAt(0).toLowerCase() + g.reason.slice(1)}</li>`);
+  if (R.global === 3) R.indWhy.forEach(w => why.push(`<li>${w.charAt(0).toUpperCase() + w.slice(1)}</li>`));
   if (R.zh === R.global && R.zh > 0) why.unshift(`<li><b>Zones humides</b> : ${R.zhw.join(", ")}</li>`);
   const dateTxt = new Date(S.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   let h = `<header class="top"><div class="eyebrow"><span>${esc(S.site || "Site non renseigné")} · ${esc(dateTxt)}</span></div></header>
   <div class="verdict lv-${R.global}"><span class="k">Sensibilité biodiversité du site</span><h1>${G.t}</h1><p>${G.c}</p>${why.length ? `<ul class="why">${why.join("")}</ul>` : ""}</div>
   ${elemsHtml(R)}
   <section><div class="sec-head"><h2>Par groupe</h2><small>sensibilité</small></div><div class="rows">` +
-    order.map(g => `<div class="row"><div class="nm"><b>${g.n}</b><span>${g.reason}${g.vig ? " · inventaire : " + g.per : ""}</span></div><span class="pill lv-${g.vig}">${LV[g.vig]}</span></div>`).join("") +
+    order.map(g => `<div class="row"><div class="nm"><b>${g.n}</b><span>${g.reason}${g.vig ? " · inventaire : " + g.per : ""}</span></div><span class="pill lv-${g.ind ? 3 : g.vig}">${g.ind ? "À confirmer" : LV[g.vig]}</span></div>`).join("") +
     `</div></section>
   <section><div class="sec-head"><h2>Zones humides</h2></div><div class="rows"><div class="row"><div class="nm"><b>${R.zh === 2 ? "Indices relevés" : R.zh === 1 ? "À vérifier" : "Aucun indice"}</b><span>${R.zhw.length ? R.zhw.join(", ") : "Ni eau stagnante ni plantes de bord d'eau relevées."}${R.zh === 2 ? " · secteur à éviter ; au-delà de 0,1 ha touché, dossier loi sur l'eau (rubrique 3.3.1.0)." : ""}</span></div><span class="pill lv-${R.zh}">${LV[R.zh]}</span></div></div></section>`;
   if (R.alerts.length) h += `<section><div class="sec-head"><h2>Points d'attention</h2></div><ul class="alerts">${R.alerts.map(a => `<li>${a}</li>`).join("")}</ul></section>`;
@@ -609,7 +627,7 @@ function renderRes() {
   $("#edit").addEventListener("click", () => { S.view = "releve"; save(); render(); window.scrollTo(0, 0); });
   $("#copy").addEventListener("click", async () => {
     const txt = [`${G.t}`, `${S.site || "Site non renseigné"} (${dateTxt})`, G.c, "", ...(R.elems.length ? ["Éléments à préserver :", ...R.elems.map(e => `- ${e.l} (${e.g})${e.v ? " : à vérifier" : ""}`), ""] : []),
-      ...order.map(g => `- ${g.n} : ${LV[g.vig]} (${g.reason})`), `- Zones humides : ${LV[R.zh]}${R.zhw.length ? " (" + R.zhw.join(", ") + ")" : ""}`,
+      ...(R.global === 3 ? ["Motif : " + R.indWhy.join(" ; "), ""] : []), ...order.map(g => `- ${g.n} : ${g.ind ? "À confirmer" : LV[g.vig]} (${g.reason})`), `- Zones humides : ${LV[R.zh]}${R.zhw.length ? " (" + R.zhw.join(", ") + ")" : ""}`,
       ...(R.alerts.length ? ["", "Points d'attention :", ...R.alerts.map(a => "- " + a)] : []), "", `Fiabilité : ${R.fiab}`].join("\n");
     try { await navigator.clipboard.writeText(txt); toast("Synthèse copiée"); } catch (e) { toast("Copie impossible depuis ce navigateur"); }
   });
